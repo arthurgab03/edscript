@@ -60,8 +60,9 @@
 .reg-banner {
   margin: 0 16px 0;
   border-radius: 14px;
-  height: 140px;
-  background: linear-gradient(135deg, #001a4d 0%, #003994 50%, #005ad4 100%);
+  width: 340px;
+  height: 160px;
+  background-image: url(../img/image\ 40.png);
   display: flex;
   align-items: center;
   padding: 20px;
@@ -69,6 +70,8 @@
   overflow: hidden;
   flex-shrink: 0;
 }
+
+
 
 .reg-banner::after {
   content: '';
