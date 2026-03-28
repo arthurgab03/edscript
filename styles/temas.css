@@ -24,11 +24,11 @@ html.theme-light {
 html.theme-light body { background-color: var(--bg-primary); color: var(--text-primary); }
 
 /* ── HEADER ── */
-html.theme-light .header { background: #003994; }
+html.theme-light .header { background: #fff; }
 html.theme-light .btn-gift { color: #fff; }
 html.theme-light .btn-enter { color: #fff; border-color: rgba(255,255,255,0.7); }
-html.theme-light .btn-wallet { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.35); color: #fff; }
-html.theme-light .btn-wallet i { color: #51E684; }
+html.theme-light .btn-wallet { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.35); color: #000; }
+html.theme-light .btn-wallet i { color: #000; }
 html.theme-light .avatar-circle { background: rgba(255,255,255,0.15); border-color: #51E684; color: #fff; }
 
 /* Logo padrão (dark) */
