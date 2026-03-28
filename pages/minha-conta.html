@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minha Conta - EDScript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="../scripts/tema.js"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="../styles/apostas.css" />
+  <link rel="stylesheet" href="../styles/temas.css" />
+  <link rel="stylesheet" href="../styles/style.css" />
+  <link rel="stylesheet" href="../styles/minha-conta.css" />
+</head>
+<body class="mc-body">
+
+  <div class="mc-bg">
+
+    <!-- HEADER -->
+    <div class="mc-header">
+      <button class="mc-back" onclick="window.history.back()">
+        <i class="ph ph-arrow-left"></i>
+      </button>
+      <div class="mc-header__actions">
+        <button class="mc-icon-btn"><i class="ph ph-question"></i></button>
+        <button class="mc-icon-btn" onclick="window.location.href='configuracoes.html'">
+  <i class="ph ph-gear"></i>
+</button>
+      </div>
+    </div>
+
+    <!-- PERFIL CARD -->
+    <div class="mc-profile-card">
+      <div class="mc-avatar-wrap" id="mcAvatarWrap" onclick="document.getElementById('mcFileInput').click()">
+        <div class="mc-avatar" id="mcAvatar">
+          <i class="ph ph-user"></i>
+        </div>
+        <div class="mc-avatar__badge">Bronze 1</div>
+        <div class="mc-avatar__camera"><i class="ph ph-camera"></i></div>
+        <input type="file" id="mcFileInput" accept="image/*" style="display:none" />
+      </div>
+
+      <div class="mc-profile-info">
+        <div class="mc-username-wrap">
+          <span class="mc-username" id="mcUsername">Usuário</span>
+          <button class="mc-edit-btn" id="mcEditBtn">
+            <i class="ph ph-pencil-simple"></i>
+          </button>
+        </div>
+        <span class="mc-userid" id="mcUserId">ID: 0000000000000</span>
+
+        <div class="mc-badges">
+          <div class="mc-badge">
+            <i class="ph ph-coins mc-badge-icon mc-badge-icon--blue"></i>
+            <span>01</span>
+          </div>
+          <div class="mc-badge">
+            <i class="ph ph-key mc-badge-icon mc-badge-icon--green"></i>
+            <span>00</span>
+          </div>
+          <div class="mc-badge">
+            <i class="ph ph-key mc-badge-icon mc-badge-icon--yellow"></i>
+            <span>00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SALDO -->
+    <div class="mc-balance-card">
+      <span class="mc-balance-label">Saldo:</span>
+      <span class="mc-balance-value">R$ 0,00</span>
+      <div class="mc-balance-btns">
+        <button class="mc-btn-deposit">Depositar</button>
+        <button class="mc-btn-withdraw">Sacar</button>
+      </div>
+      <a href="#" class="mc-history-link">Ver histórico financeiro</a>
+    </div>
+
+    <!-- ATIVIDADE -->
+    <div class="mc-section">
+      <div class="mc-section__header">
+        <span class="mc-section__title">Atividade</span>
+        <a href="#" class="mc-section__more">Ver mais</a>
+      </div>
+
+      <div class="mc-tabs">
+        <button class="mc-tab active" data-tab="bilhetes">Bilhetes</button>
+        <button class="mc-tab" data-tab="historico">Histórico</button>
+        <button class="mc-tab" data-tab="cashout">Cashout</button>
+      </div>
+
+      <div class="mc-tab-content" id="tabBilhetes">
+        <div class="mc-aposta-card">
+          <div class="mc-aposta-left">
+            <div class="mc-aposta-teams">
+              <img src="https://media.api-sports.io/flags/br.svg" class="mc-flag" alt="BR" onerror="this.style.display='none'" />
+              <span>CA Huracan - Barracas Central</span>
+            </div>
+            <p class="mc-aposta-result"><i class="ph ph-soccer-ball"></i> Resultado: CA Huracan</p>
+            <span class="mc-aposta-date">23/03 21:15</span>
+          </div>
+          <button class="mc-odd-btn">1.85</button>
+        </div>
+        <div class="mc-aposta-card">
+          <div class="mc-aposta-left">
+            <div class="mc-aposta-teams">
+              <img src="https://media.api-sports.io/flags/br.svg" class="mc-flag" alt="BR" onerror="this.style.display='none'" />
+              <span>CA Huracan - Barracas Central</span>
+            </div>
+            <p class="mc-aposta-result"><i class="ph ph-soccer-ball"></i> Resultado: CA Huracan</p>
+            <span class="mc-aposta-date">23/03 21:15</span>
+          </div>
+          <button class="mc-odd-btn">1.85</button>
+        </div>
+        <div class="mc-aposta-card">
+          <div class="mc-aposta-left">
+            <div class="mc-aposta-teams">
+              <img src="https://media.api-sports.io/flags/br.svg" class="mc-flag" alt="BR" onerror="this.style.display='none'" />
+              <span>CA Huracan - Barracas Central</span>
+            </div>
+            <p class="mc-aposta-result"><i class="ph ph-soccer-ball"></i> Resultado: CA Huracan</p>
+            <span class="mc-aposta-date">23/03 21:15</span>
+          </div>
+          <button class="mc-odd-btn">1.85</button>
+        </div>
+      </div>
+
+      <div class="mc-tab-content hidden" id="tabHistorico">
+        <p class="mc-empty">Nenhum histórico ainda.</p>
+      </div>
+
+      <div class="mc-tab-content hidden" id="tabCashout">
+        <p class="mc-empty">Nenhum cashout disponível.</p>
+      </div>
+    </div>
+
+    <!-- SEUS JOGOS -->
+    <div class="mc-section mc-section--last">
+      <span class="mc-section__title">Seus jogos</span>
+
+      <div class="mc-game-tabs">
+        <button class="mc-game-tab active">Esportes</button>
+        <button class="mc-game-tab">Cassino</button>
+      </div>
+
+      <div class="mc-sport-cats">
+        <button class="mc-sport-cat active">
+          <i class="ph ph-soccer-ball"></i>
+          <span>Futebol</span>
+        </button>
+        <button class="mc-sport-cat">
+          <i class="ph ph-game-controller"></i>
+          <span>Esports</span>
+        </button>
+        <button class="mc-sport-cat">
+          <i class="ph ph-basketball"></i>
+          <span>Basquete</span>
+        </button>
+        <button class="mc-sport-cat">
+          <i class="ph ph-volleyball"></i>
+          <span>Volei</span>
+        </button>
+      </div>
+
+      <div class="mc-leagues">
+        <div class="mc-league-item">
+          <img src="https://media.api-sports.io/flags/br.svg" class="mc-league-flag" alt="BR" onerror="this.style.display='none'" />
+          <span>Copa do Nordeste</span>
+          <div class="mc-league-actions">
+            <i class="ph ph-star mc-star"></i>
+            <i class="ph ph-caret-right mc-caret"></i>
+          </div>
+        </div>
+        <div class="mc-league-item">
+          <img src="https://media.api-sports.io/flags/ar.svg" class="mc-league-flag" alt="AR" onerror="this.style.display='none'" />
+          <span>Primeira Divisão</span>
+          <div class="mc-league-actions">
+            <i class="ph ph-star mc-star"></i>
+            <i class="ph ph-caret-right mc-caret"></i>
+          </div>
+        </div>
+        <div class="mc-league-item">
+          <img src="https://media.api-sports.io/flags/it.svg" class="mc-league-flag" alt="IT" onerror="this.style.display='none'" />
+          <span>Série A Itália</span>
+          <div class="mc-league-actions">
+            <i class="ph ph-star mc-star"></i>
+            <i class="ph ph-caret-right mc-caret"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="../scripts/apostas.js"></script>
+<!-- antes de main.js, esportes.js, cassino.js etc. -->
+  <script src="../scripts/auth.js"></script>
+  <script src="../scripts/minha-conta.js"></script>
+</body>
+</html>

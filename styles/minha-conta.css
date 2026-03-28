@@ -1,0 +1,461 @@
+/* =====================
+   minha-conta.css
+===================== */
+
+.mc-body {
+  background: var(--bg-primary);
+  min-height: 100vh;
+  padding-bottom: 32px;
+}
+
+.mc-bg {
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+.mc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 8px;
+}
+
+.mc-back {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.mc-header__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.mc-icon-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.2rem;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+/* PERFIL CARD */
+.mc-profile-card {
+  margin: 8px 16px 0;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mc-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.mc-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--accent-blue);
+  border: 3px solid var(--accent-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.8rem;
+  overflow: hidden;
+}
+
+.mc-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.mc-avatar__badge {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #b45309;
+  color: #fff;
+  font-size: 0.58rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.mc-avatar__camera {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.mc-avatar-wrap:hover .mc-avatar__camera { opacity: 1; }
+
+.mc-profile-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mc-username-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mc-username {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.mc-edit-btn {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+}
+
+.mc-userid {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.mc-badges {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.mc-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.mc-badge-icon { font-size: 1rem; }
+.mc-badge-icon--blue   { color: #4fc3f7; }
+.mc-badge-icon--green  { color: var(--accent-green); }
+.mc-badge-icon--yellow { color: #ffd54f; }
+
+/* SALDO */
+.mc-balance-card {
+  margin: 12px 16px 0;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mc-balance-label {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.mc-balance-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.mc-balance-btns {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.mc-btn-deposit,
+.mc-btn-withdraw {
+  flex: 1;
+  padding: 13px;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.mc-btn-deposit {
+  background: var(--accent-green);
+  color: var(--accent-blue);
+  border: none;
+}
+
+.mc-btn-withdraw {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-color);
+}
+
+.mc-btn-deposit:hover,
+.mc-btn-withdraw:hover { opacity: 0.85; }
+
+.mc-history-link {
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  text-align: center;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+
+/* SECTIONS */
+.mc-section {
+  margin: 16px 16px 0;
+}
+
+.mc-section--last { padding-bottom: 32px; }
+
+.mc-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.mc-section__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.mc-section__more {
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+/* TABS ATIVIDADE */
+.mc-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--border-color);
+  margin-bottom: 12px;
+}
+
+.mc-tab {
+  padding: 8px 16px 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+  font-family: var(--font);
+  transition: all 0.2s;
+}
+
+.mc-tab.active {
+  color: var(--accent-green);
+  border-bottom-color: var(--accent-green);
+}
+
+.mc-tab-content.hidden { display: none; }
+
+.mc-empty {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 20px 0;
+  text-align: center;
+}
+
+/* APOSTA CARDS */
+.mc-aposta-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+  gap: 12px;
+}
+
+.mc-aposta-left { flex: 1; }
+
+.mc-aposta-teams {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.mc-flag {
+  width: 18px;
+  height: 13px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.mc-aposta-teams span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.mc-aposta-result {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 3px;
+}
+
+.mc-aposta-date {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.mc-odd-btn {
+  padding: 8px 14px;
+  background: rgba(81,230,132,0.12);
+  border: 1.5px solid var(--accent-green);
+  border-radius: var(--radius-sm);
+  color: var(--accent-green);
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-family: var(--font);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* GAME TABS */
+.mc-game-tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 2px solid var(--border-color);
+  margin: 12px 0;
+}
+
+.mc-game-tab {
+  padding: 8px 0 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+  font-family: var(--font);
+  transition: all 0.2s;
+}
+
+.mc-game-tab.active {
+  color: var(--accent-green);
+  border-bottom-color: var(--accent-green);
+}
+
+/* SPORT CATS */
+.mc-sport-cats {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 12px;
+}
+
+.mc-sport-cats::-webkit-scrollbar { display: none; }
+
+.mc-sport-cat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 500;
+  border: 1.5px solid transparent;
+  flex-shrink: 0;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mc-sport-cat i { font-size: 1.2rem; }
+
+.mc-sport-cat.active {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+
+/* LEAGUES */
+.mc-leagues {
+  display: flex;
+  flex-direction: column;
+}
+
+.mc-league-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.mc-league-flag {
+  width: 28px;
+  height: 20px;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.mc-league-item span {
+  flex: 1;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #fff;
+}
+
+.mc-league-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mc-star { color: var(--accent-green); font-size: 1rem; }
+.mc-caret { color: var(--text-muted); font-size: 0.9rem; }

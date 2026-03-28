@@ -1,0 +1,179 @@
+/* =====================
+   apostas.css
+   Estado "selected" para odds + Modal de login requerido
+===================== */
+
+/* =====================
+   ODD BUTTONS — estado padrão SEM verde
+   (sobrescreve o odd-btn--green que ficava sempre verde)
+===================== */
+
+/* Botões de odd nas partidas (match-odd-btn) — neutros por padrão */
+.match-odd-btn {
+  background: var(--bg-primary) !important;
+  border-color: var(--border-color) !important;
+  transition: border-color 0.2s, background 0.2s !important;
+}
+
+.match-odd-btn span:last-child {
+  color: var(--text-primary) !important;
+}
+
+.match-odd-btn:hover {
+  border-color: var(--accent-green) !important;
+}
+
+/* Botões odd-btn--green na index (apostas populares, super odds) — neutros por padrão */
+.odd-btn--green {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-color);
+}
+
+.odd-btn--green:hover {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  background: rgba(81, 230, 132, 0.08);
+}
+
+/* odd-btn--ghost mantém comportamento */
+.odd-btn--ghost:hover {
+  border-color: var(--accent-green);
+}
+
+/* =====================
+   ESTADO SELECIONADO — aparece APENAS ao clicar (logado)
+===================== */
+.match-odd-btn.selected,
+.odd-btn.selected,
+.esp-odd-btn.selected,
+.av-odd-btn.selected {
+  background: rgba(81, 230, 132, 0.15) !important;
+  border-color: var(--accent-green) !important;
+  color: var(--accent-green) !important;
+}
+
+.match-odd-btn.selected span,
+.match-odd-btn.selected span:last-child {
+  color: var(--accent-green) !important;
+}
+
+/* =====================
+   MODAL — LOGIN REQUERIDO
+===================== */
+.lrm-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 900;
+  backdrop-filter: blur(4px);
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.lrm-overlay.active {
+  display: flex;
+}
+
+.lrm-box {
+  background: var(--bg-card);
+  border-radius: 24px 24px 0 0;
+  padding: 32px 24px 40px;
+  width: 100%;
+  max-width: 480px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: lrm-slide-up 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes lrm-slide-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+.lrm-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.lrm-close:hover { background: var(--border-color); }
+
+.lrm-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(81, 230, 132, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.lrm-icon i {
+  font-size: 1.8rem;
+  color: var(--accent-green);
+}
+
+.lrm-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.lrm-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.lrm-btn-primary {
+  width: 100%;
+  padding: 15px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-green);
+  color: var(--accent-blue);
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  transition: opacity 0.2s;
+}
+
+.lrm-btn-primary:hover { opacity: 0.88; }
+
+.lrm-btn-secondary {
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1.5px solid var(--border-color);
+  cursor: pointer;
+  font-family: var(--font);
+  transition: border-color 0.2s;
+}
+
+.lrm-btn-secondary:hover { border-color: var(--accent-green); }

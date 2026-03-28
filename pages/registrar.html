@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registrar - EDScript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="../scripts/tema.js"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="../styles/apostas.css" />
+  <link rel="stylesheet" href="../styles/temas.css" />
+  <link rel="stylesheet" href="../styles/style.css" />
+  <link rel="stylesheet" href="../styles/registrar.css" />
+</head>
+<body class="reg-body">
+
+  <div class="reg-bg">
+
+    <!-- HEADER -->
+    <div class="reg-header">
+      <img src="../img/logo.png" alt="EDScript" class="logo" />
+     <button class="reg-close" onclick="window.location.href='../index.html'">
+  <i class="ph ph-x"></i>
+</button>
+    </div>
+
+    <!-- ==================== TELA 0 - INICIAL ==================== -->
+    <div class="reg-screen active" id="screen0">
+      <div class="reg-banner">
+        <img src="..img/image 40.png" alt="">
+      </div>
+
+      <div class="reg-card reg-card--flat">
+        <h1 class="reg-title">Registre-se</h1>
+        <p class="reg-subtitle">Escolha seu metodo de registro usando uma das contas abaixo e aproveite o catálogo da Esportes da Sorte.</p>
+
+        <button class="reg-btn-email" onclick="goTo(1)">
+          <i class="ph ph-envelope-simple"></i>
+          Registrar com e-mail
+        </button>
+
+        <p class="reg-terms">
+          Ao continuar, você aceita nossos
+          <a href="#">Termos de Serviço</a> e <a href="#">Política de Privacidade</a>
+        </p>
+
+        <div class="reg-divider"></div>
+
+        <button class="reg-social reg-social--facebook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#1877F2">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+          Registrar com Facebook
+        </button>
+
+        <button class="reg-social reg-social--google">
+          <svg width="20" height="20" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+          Registrar com Google
+        </button>
+
+        <div class="reg-login-link">
+          <a href="entrar.html">Já possui uma conta?</a>
+        </div>
+      </div>
+
+      <div class="reg-footer">
+        <div class="reg-rating">
+          <span class="rating-badge">18</span>
+          <span>Classificação indicativa: 18 anos</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TELA 1 - DADOS PESSOAIS ==================== -->
+    <div class="reg-screen" id="screen1">
+      <div class="reg-card">
+
+        <!-- STEPS -->
+        <div class="reg-steps">
+          <div class="reg-step active" id="step1">1</div>
+          <div class="reg-step-line" id="line1"></div>
+          <div class="reg-step" id="step2">2</div>
+          <div class="reg-step-line" id="line2"></div>
+          <div class="reg-step" id="step3">3</div>
+        </div>
+
+        <div class="reg-fields">
+          <div class="reg-field">
+            <label>E-mail</label>
+            <div class="reg-input-wrap">
+              <i class="ph ph-envelope-simple reg-input-icon"></i>
+              <input type="email" id="s1Email" placeholder="exemplo@gmail.com" class="reg-input" />
+            </div>
+            <span class="reg-hint">Será enviado um código de verificação</span>
+          </div>
+
+          <div class="reg-field">
+            <label>Data de nascimento</label>
+            <div class="reg-input-wrap">
+              <i class="ph ph-calendar reg-input-icon"></i>
+              <input type="text" id="s1Birth" placeholder="DD/MM/YYYY" class="reg-input" maxlength="10" />
+            </div>
+            <span class="reg-error hidden" id="birthError">Você precisa ter pelo menos 18 anos para se registrar.</span>
+          </div>
+
+          <div class="reg-field">
+            <label>CPF</label>
+            <div class="reg-input-wrap">
+              <input type="text" id="s1Cpf" placeholder="ex: 123.456.789-10" class="reg-input" maxlength="14" />
+            </div>
+          </div>
+
+          <div class="reg-field">
+            <label>Nacionalidade</label>
+            <div class="reg-input-wrap reg-input-wrap--select">
+              <select id="s1Nationality" class="reg-select">
+                <option value="">Selecionar</option>
+                <option value="br">Brasil</option>
+                <option value="pt">Portugal</option>
+                <option value="us">Estados Unidos</option>
+                <option value="other">Outra</option>
+              </select>
+              <i class="ph ph-caret-down reg-select-icon"></i>
+            </div>
+          </div>
+
+          <div class="reg-field">
+            <label>Gênero</label>
+            <div class="reg-input-wrap reg-input-wrap--select">
+              <select id="s1Gender" class="reg-select">
+                <option value="">Selecionar</option>
+                <option value="m">Masculino</option>
+                <option value="f">Feminino</option>
+                <option value="nb">Não-binário</option>
+                <option value="nd">Prefiro não dizer</option>
+              </select>
+              <i class="ph ph-caret-down reg-select-icon"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reg-nav">
+        <button class="reg-nav-back" onclick="goTo(0)">
+          <i class="ph ph-arrow-left"></i> Voltar
+        </button>
+        <button class="reg-nav-next" id="next1" onclick="goTo(2)" disabled>Próxima</button>
+      </div>
+    </div>
+
+    <!-- ==================== TELA 2 - CONTATO & ENDEREÇO ==================== -->
+    <div class="reg-screen" id="screen2">
+      <div class="reg-card">
+
+        <div class="reg-steps">
+          <div class="reg-step done"><i class="ph ph-check"></i></div>
+          <div class="reg-step-line reg-step-line--done"></div>
+          <div class="reg-step active">2</div>
+          <div class="reg-step-line" id="line2b"></div>
+          <div class="reg-step">3</div>
+        </div>
+
+        <div class="reg-fields">
+          <div class="reg-field">
+            <label>Nome completo</label>
+            <div class="reg-input-wrap">
+              <input type="text" id="s2Name" placeholder="ex: Insira seu nome" class="reg-input reg-input--upper" />
+            </div>
+          </div>
+
+          <div class="reg-field">
+            <label>Número de celular</label>
+            <div class="reg-input-wrap">
+              <i class="ph ph-phone reg-input-icon"></i>
+              <input type="text" id="s2Phone" placeholder="ex: +55 xx 9xxxx xxxx" class="reg-input" maxlength="19" />
+            </div>
+            <span class="reg-hint">Será enviado um código de verificação</span>
+          </div>
+
+          <div class="reg-field">
+            <label>CEP</label>
+            <div class="reg-input-wrap">
+              <input type="text" id="s2Cep" placeholder="ex: 99999-999" class="reg-input" maxlength="9" />
+            </div>
+          </div>
+
+          <div class="reg-field">
+            <label>Rua</label>
+            <div class="reg-input-wrap">
+              <input type="text" id="s2Street" placeholder="ex: Rua exemplo" class="reg-input" />
+            </div>
+          </div>
+
+          <div class="reg-field">
+            <label>Número da rua</label>
+            <div class="reg-input-wrap">
+              <input type="text" id="s2Number" placeholder="ex: 00" class="reg-input" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reg-nav">
+        <button class="reg-nav-back" onclick="goTo(1)">
+          <i class="ph ph-arrow-left"></i> Voltar
+        </button>
+        <button class="reg-nav-next" id="next2" onclick="goTo(3)" disabled>Próxima</button>
+      </div>
+    </div>
+
+    <!-- ==================== TELA 3 - USUÁRIO & SENHA ==================== -->
+    <div class="reg-screen" id="screen3">
+      <div class="reg-card">
+
+        <div class="reg-steps">
+          <div class="reg-step done"><i class="ph ph-check"></i></div>
+          <div class="reg-step-line reg-step-line--done"></div>
+          <div class="reg-step done"><i class="ph ph-check"></i></div>
+          <div class="reg-step-line reg-step-line--done"></div>
+          <div class="reg-step active">3</div>
+        </div>
+
+        <div class="reg-fields">
+          <div class="reg-field">
+            <label>Nome de Usuário</label>
+            <div class="reg-input-wrap">
+              <i class="ph ph-user reg-input-icon"></i>
+              <input type="text" id="s3User" placeholder="ex: usuario1" class="reg-input" />
+            </div>
+            <span class="reg-hint">Sem caracteres estrangeiros</span>
+          </div>
+
+          <div class="reg-field">
+            <label>Senha</label>
+            <div class="reg-input-wrap">
+              <input type="password" id="s3Pass" placeholder="Entre com sua senha" class="reg-input password-field" />
+              <button class="reg-eye" onclick="toggleRegPass()">
+                <i class="ph ph-eye" id="regEyeIcon"></i>
+              </button>
+            </div>
+            <ul class="reg-pass-rules">
+              <li id="rule-len">Pelo menos 8 caracteres</li>
+              <li id="rule-letter">1 letra</li>
+              <li id="rule-num">1 número</li>
+              <li id="rule-special">1 caractere especial</li>
+            </ul>
+          </div>
+
+          <div class="reg-field reg-field--check">
+            <label class="reg-check-label">
+              <input type="checkbox" id="check18" />
+              <span class="reg-checkmark"></span>
+              <span>Confirmo que tenho mais de 18 anos de idade e estou qualificado para jogar.</span>
+            </label>
+          </div>
+
+          <div class="reg-field reg-field--check">
+            <label class="reg-check-label">
+              <input type="checkbox" id="checkPromo" checked />
+              <span class="reg-checkmark"></span>
+              <span>Gostaria de receber conteúdo promocional de acordo com minhas preferências e atividades por e-mail. Entendo que posso cancelar minha inscrição a qualquer hora.</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="reg-nav">
+        <button class="reg-nav-back" onclick="goTo(2)">
+          <i class="ph ph-arrow-left"></i> Voltar
+        </button>
+        <button class="reg-nav-next" id="next3" onclick="finalizarCadastro()" disabled>Próxima</button>
+      </div>
+    </div>
+
+  </div><!-- /reg-bg -->
+
+  <script src="../scripts/apostas.js"></script>
+<!-- antes de main.js, esportes.js, cassino.js etc. -->
+  <script src="../scripts/auth.js"></script>
+  <script src="../scripts/registrar.js"></script>
+</body>
+</html>

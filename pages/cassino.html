@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cassino - EDScript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script src="../scripts/tema.js"></script>
+  <link rel="stylesheet" href="../styles/apostas.css" />
+  <link rel="stylesheet" href="../styles/style.css" />
+  <link rel="stylesheet" href="../styles/temas.css" />
+  <link rel="stylesheet" href="../styles/search.css" />
+  <link rel="stylesheet" href="../styles/cassino.css" />
+</head>
+<body class="cas-body">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header__left">
+      <img src="../img/logo.png" alt="EDScript" class="logo" />
+    </div>
+    <div class="header__right" id="headerGuest">
+      <button class="btn-gift"><i class="ph ph-gift"></i></button>
+      <button class="btn-register" onclick="window.location.href='registrar.html'">Registrar</button>
+      <button class="btn-enter" onclick="window.location.href='entrar.html'">Entrar</button>
+    </div>
+    <div class="header__right header__right--logged hidden" id="headerLogged">
+      <button class="btn-gift"><i class="ph ph-gift"></i></button>
+      <button class="btn-wallet">
+        <i class="ph ph-wallet"></i>
+        <span id="walletBalance">R$ 0,00</span>
+      </button>
+      <button class="btn-avatar" id="btnAvatar" onclick="toggleProfilePanel()">
+      <div class="avatar-circle" id="avatarCircle">
+        <i class="ph ph-user"></i>
+      </div>
+    </button>
+    </div>
+  </header>
+
+  <!-- OVERLAY + PAINEL DE PERFIL -->
+<div class="profile-overlay" id="profileOverlay" onclick="closeProfilePanel()"></div>
+
+<div class="profile-panel" id="profilePanel">
+  <div class="profile-panel__header">
+    <div class="profile-panel__avatar" id="panelAvatarWrap">
+      <i class="ph ph-user"></i>
+    </div>
+    <div class="profile-panel__info">
+      <span class="profile-panel__name" id="panelName">Usuário</span>
+      <span class="profile-panel__email" id="panelEmail"></span>
+    </div>
+    <button class="profile-panel__close" onclick="closeProfilePanel()">
+      <i class="ph ph-x"></i>
+    </button>
+  </div>
+
+  <div class="profile-panel__balance">
+    <span class="balance-label">Saldo disponível</span>
+    <span class="balance-value" id="panelBalance">R$ 0,00</span>
+    <button class="btn-deposit">
+      <i class="ph ph-plus-circle"></i> Depositar
+    </button>
+  </div>
+
+  <nav class="profile-panel__nav">
+    <a href="minha-conta.html" class="profile-nav-item">
+      <i class="ph ph-user-circle"></i>
+      <span>Minha conta</span>
+      <i class="ph ph-caret-right profile-nav-arrow"></i>
+    </a>
+    <a href="#" class="profile-nav-item">
+      <i class="ph ph-ticket"></i>
+      <span>Meus bilhetes</span>
+      <i class="ph ph-caret-right profile-nav-arrow"></i>
+    </a>
+    <a href="#" class="profile-nav-item">
+      <i class="ph ph-clock-clockwise"></i>
+      <span>Histórico</span>
+      <i class="ph ph-caret-right profile-nav-arrow"></i>
+    </a>
+    <a href="configuracoes.html" class="profile-nav-item">
+      <i class="ph ph-gear"></i>
+      <span>Configurações</span>
+      <i class="ph ph-caret-right profile-nav-arrow"></i>
+    </a>
+    <a href="#" class="profile-nav-item profile-nav-item--danger"
+       onclick="handleLogout(event)">
+      <i class="ph ph-sign-out"></i>
+      <span>Sair</span>
+      <i class="ph ph-caret-right profile-nav-arrow"></i>
+    </a>
+  </nav>
+</div>
+
+  <!-- SEARCH -->
+  <div class="search-bar">
+    <i class="ph ph-magnifying-glass"></i>
+    <input type="text" placeholder="Pesquisar" />
+  </div>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-overlay__header">
+      <div class="search-overlay__input-wrap">
+        <i class="ph ph-magnifying-glass"></i>
+        <input type="text" id="searchOverlayInput" class="search-overlay__input"
+          placeholder="Pesquisar jogos..." autocomplete="off" />
+        <i class="ph ph-microphone search-overlay__mic"></i>
+      </div>
+      <button class="search-overlay__close" onclick="Search.close()">Fechar</button>
+    </div>
+    <div class="search-overlay__body">
+      <div class="search-section" id="searchHistorySection" style="display:none;">
+        <h2 class="search-section__title">Você já buscou</h2>
+        <div class="search-tags" id="searchHistoryTags"></div>
+      </div>
+      <div class="search-section">
+        <h2 class="search-section__title">Em alta</h2>
+        <div class="search-tags" id="searchTrendingTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORIAS -->
+  <section class="cas-categories">
+    <div class="cas-categories__track" id="casCategoriesTrack">
+      <button class="cas-cat active" data-cat="todos">
+        <i class="ph ph-squares-four"></i>
+        <span>Todos</span>
+      </button>
+      <button class="cas-cat" data-cat="novidades">
+        <i class="ph ph-sparkle"></i>
+        <span>Novidades</span>
+      </button>
+      <button class="cas-cat" data-cat="aovivo">
+        <i class="ph ph-video-camera"></i>
+        <span>Ao Vivo</span>
+      </button>
+      <button class="cas-cat" data-cat="slots">
+  <i class="ph ph-diamonds-four"></i>
+  <span>Slots</span>
+</button>
+      </button>
+      <button class="cas-cat" data-cat="crash">
+        <i class="ph ph-rocket-launch"></i>
+        <span>Crash</span>
+      </button>
+      <button class="cas-cat" data-cat="mesa">
+        <i class="ph ph-poker-chip"></i>
+        <span>Mesa</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- BARRA DE CONTROLES -->
+  <div class="cas-controls">
+    <h2 class="cas-controls__title">Todos os jogos</h2>
+    <div class="cas-controls__btns">
+
+      <!-- ORDENAR -->
+      <div class="cas-sort-wrap">
+        <button class="cas-ctrl-btn" id="btnSort" onclick="toggleSort()">
+          <i class="ph ph-arrows-down-up"></i>
+        </button>
+        <div class="cas-sort-dropdown" id="sortDropdown">
+          <button class="cas-sort-item" data-sort="recomendados" onclick="setSort('recomendados')">Recomendados</button>
+          <button class="cas-sort-item" data-sort="recentes"     onclick="setSort('recentes')">Mais Recentes</button>
+          <button class="cas-sort-item" data-sort="az"           onclick="setSort('az')">A-Z</button>
+          <button class="cas-sort-item active" data-sort="populares" onclick="setSort('populares')">
+            <i class="ph ph-check cas-sort-check"></i> Populares
+          </button>
+        </div>
+      </div>
+
+      <!-- FILTROS -->
+      <button class="cas-ctrl-btn" id="btnFilter" onclick="abrirFiltros()">
+        <i class="ph ph-sliders"></i>
+        <span class="cas-filter-badge hidden" id="filterBadge">0</span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- GRID DE JOGOS -->
+  <section class="cas-grid" id="casGrid">
+    <!-- gerado por JS -->
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <a href="../index.html" class="bottom-nav__item">
+      <i class="ph ph-house"></i><span>Início</span>
+    </a>
+    <a href="ao-vivo.html" class="bottom-nav__item">
+      <i class="ph ph-broadcast"></i><span>Ao Vivo</span>
+    </a>
+    <a href="#" class="bottom-nav__item bottom-nav__item--center">
+      <div class="bottom-nav__center-btn">
+        <i class="ph ph-ticket"></i>
+        <span class="bottom-nav__badge">0</span>
+      </div>
+      <span>Bilhetes</span>
+    </a>
+    <a href="esportes.html" class="bottom-nav__item">
+      <i class="ph ph-trophy"></i><span>Esportes</span>
+    </a>
+    <a href="#" class="bottom-nav__item active">
+      <i class="ph ph-poker-chip"></i><span>Cassinos</span>
+    </a>
+  </nav>
+
+  <!-- OVERLAY FILTROS -->
+  <div class="cas-overlay" id="casOverlay" onclick="fecharFiltros()"></div>
+
+  <!-- BOTTOM SHEET FILTROS -->
+  <div class="cas-filter-sheet" id="casFilterSheet">
+    <div class="cas-sheet__handle"></div>
+    <h3 class="cas-sheet__title">Filtros</h3>
+
+    <!-- Tipo -->
+    <div class="cas-filter-group" id="fgTipo">
+      <button class="cas-filter-head" onclick="toggleFilter('Tipo')">
+        <span>Tipo</span>
+        <i class="ph ph-caret-down cas-filter-caret" id="caretTipo"></i>
+      </button>
+      <div class="cas-filter-body" id="fbTipo">
+        <div class="cas-filter-tags">
+          <button class="cas-ftag" data-group="tipo" data-val="slots">Slots</button>
+          <button class="cas-ftag" data-group="tipo" data-val="aovivo">Ao Vivo</button>
+          <button class="cas-ftag" data-group="tipo" data-val="crash">Crash</button>
+          <button class="cas-ftag" data-group="tipo" data-val="mesa">Mesa</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tema -->
+    <div class="cas-filter-group" id="fgTema">
+      <button class="cas-filter-head" onclick="toggleFilter('Tema')">
+        <span>Tema</span>
+        <i class="ph ph-caret-down cas-filter-caret" id="caretTema"></i>
+      </button>
+      <div class="cas-filter-body" id="fbTema">
+        <div class="cas-filter-tags">
+          <button class="cas-ftag" data-group="tema" data-val="aventura">Aventura</button>
+          <button class="cas-ftag" data-group="tema" data-val="fruta">Frutas</button>
+          <button class="cas-ftag" data-group="tema" data-val="egito">Egito</button>
+          <button class="cas-ftag" data-group="tema" data-val="espaco">Espaço</button>
+          <button class="cas-ftag" data-group="tema" data-val="mitologia">Mitologia</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aposta mínima -->
+    <div class="cas-filter-group" id="fgAposta">
+      <button class="cas-filter-head" onclick="toggleFilter('Aposta')">
+        <span>Aposta mínima</span>
+        <i class="ph ph-caret-down cas-filter-caret" id="caretAposta"></i>
+      </button>
+      <div class="cas-filter-body" id="fbAposta">
+        <div class="cas-filter-tags">
+          <button class="cas-ftag" data-group="aposta" data-val="0.10">R$ 0,10</button>
+          <button class="cas-ftag" data-group="aposta" data-val="0.50">R$ 0,50</button>
+          <button class="cas-ftag" data-group="aposta" data-val="1.00">R$ 1,00</button>
+          <button class="cas-ftag" data-group="aposta" data-val="5.00">R$ 5,00</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Volatilidade -->
+    <div class="cas-filter-group" id="fgVolatilidade">
+      <button class="cas-filter-head" onclick="toggleFilter('Volatilidade')">
+        <span>Volatilidade</span>
+        <div class="cas-filter-head__right">
+          <span class="cas-filter-count hidden" id="countVolatilidade">0</span>
+          <i class="ph ph-caret-down cas-filter-caret" id="caretVolatilidade"></i>
+        </div>
+      </button>
+      <div class="cas-filter-body" id="fbVolatilidade">
+        <div class="cas-filter-tags">
+          <button class="cas-ftag" data-group="volatilidade" data-val="baixa">Baixa</button>
+          <button class="cas-ftag" data-group="volatilidade" data-val="media">Média</button>
+          <button class="cas-ftag" data-group="volatilidade" data-val="alta">Alta</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Provedor -->
+    <div class="cas-filter-group" id="fgProvedor">
+      <button class="cas-filter-head" onclick="toggleFilter('Provedor')">
+        <span>Provedor</span>
+        <i class="ph ph-caret-up cas-filter-caret open" id="caretProvedor"></i>
+      </button>
+      <div class="cas-filter-body open" id="fbProvedor">
+        <div class="cas-filter-tags">
+          <button class="cas-ftag active" data-group="provedor" data-val="smart">SMART SOFTWARE</button>
+          <button class="cas-ftag" data-group="provedor" data-val="spride">SPRIDE</button>
+          <button class="cas-ftag" data-group="provedor" data-val="pragmatic">PRAGMATIC PLAY</button>
+          <button class="cas-ftag" data-group="provedor" data-val="pgsoft">PG SOFT</button>
+          <button class="cas-ftag" data-group="provedor" data-val="ezugi">EZUGI</button>
+          <button class="cas-ftag" data-group="provedor" data-val="evolution">EVOLUTION</button>
+          <button class="cas-ftag" data-group="provedor" data-val="neon">NEON VALLEY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Retorno -->
+    <div class="cas-filter-group" id="fgRetorno">
+      <button class="cas-filter-head" onclick="toggleFilter('Retorno')">
+        <span>Retorno</span>
+        <i class="ph ph-caret-down cas-filter-caret" id="caretRetorno"></i>
+      </button>
+      <div class="cas-filter-body" id="fbRetorno">
+        <div class="cas-filter-tags">
+          <button class="cas-ftag" data-group="retorno" data-val="alto">Alto RTP (+97%)</button>
+          <button class="cas-ftag" data-group="retorno" data-val="medio">Médio RTP (94-97%)</button>
+          <button class="cas-ftag" data-group="retorno" data-val="baixo">Baixo RTP (-94%)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AÇÕES -->
+    <div class="cas-filter-actions">
+      <button class="cas-filter-clear" onclick="limparFiltros()">Limpar</button>
+      <button class="cas-filter-confirm" onclick="confirmarFiltros()">Confirmar</button>
+    </div>
+  </div>
+
+  <!-- JANELA DO JOGO -->
+  <div class="cas-overlay" id="gameOverlay" onclick="fecharJogo()"></div>
+  <div class="cas-game-sheet" id="casGameSheet">
+    <div class="cas-sheet__handle"></div>
+    <div class="cas-game-sheet__img" id="gameSheetImg"></div>
+    <div class="cas-game-sheet__info">
+      <div class="cas-game-sheet__badges" id="gameSheetBadges"></div>
+      <div class="cas-game-sheet__row">
+        <div>
+          <h3 class="cas-game-sheet__name" id="gameSheetName">—</h3>
+          <p class="cas-game-sheet__provider" id="gameSheetProvider">—</p>
+        </div>
+        <div class="cas-game-sheet__actions">
+          <button class="cas-game-sheet__icon-btn" title="Info">
+            <i class="ph ph-info"></i>
+          </button>
+          <button class="cas-game-sheet__icon-btn" id="btnFavorite" title="Favoritar" onclick="toggleFavorite(this)">
+            <i class="ph ph-star"></i>
+          </button>
+        </div>
+      </div>
+      <div class="cas-game-sheet__tags" id="gameSheetTags"></div>
+      <button class="cas-game-sheet__play" onclick="fecharJogo()">Jogar</button>
+    </div>
+  </div>
+<script src="../scripts/apostas.js"></script>
+<!-- antes de main.js, esportes.js, cassino.js etc. -->
+  <script src="../scripts/auth.js"></script>
+  <script src="../scripts/search.js"></script>
+  <script src="../scripts/cassino.js"></script>
+</body>
+</html>

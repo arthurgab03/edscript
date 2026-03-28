@@ -1,0 +1,402 @@
+/* =====================
+   ao-vivo.css
+===================== */
+
+.av-body {
+  background: var(--bg-primary);
+  min-height: 100vh;
+  padding-bottom: calc(var(--bottom-nav-h) + 16px);
+  overflow-x: hidden;
+}
+
+/* =====================
+   CONTROLES TODOS / VÍDEO / ORDENAR
+===================== */
+.av-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 8px;
+  gap: 10px;
+}
+
+.av-controls__left {
+  display: flex;
+  gap: 8px;
+}
+
+.av-controls__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Botões Todos / Vídeo */
+.av-view-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--border-color);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.av-view-btn i { font-size: 1rem; }
+
+.av-view-btn.active {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  background: rgba(81, 230, 132, 0.08);
+}
+
+.av-view-btn:hover:not(.active) {
+  border-color: var(--text-secondary);
+  color: var(--text-primary);
+}
+
+/* Botão ordenar */
+.av-sort-wrap {
+  position: relative;
+}
+
+.av-sort-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.av-sort-btn:hover { border-color: var(--accent-green); }
+
+.av-sort-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  min-width: 190px;
+  z-index: 200;
+  overflow: hidden;
+  display: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.av-sort-dropdown.open { display: block; }
+
+.av-sort-item {
+  width: 100%;
+  padding: 14px 16px;
+  text-align: left;
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 500;
+  font-family: var(--font);
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.15s;
+}
+
+.av-sort-item:last-child { border-bottom: none; }
+.av-sort-item:hover { background: var(--bg-card-hover); }
+.av-sort-item.active { color: var(--accent-green); font-weight: 700; }
+.av-sort-check { font-size: 0.9rem; }
+
+/* =====================
+   CONTEÚDO
+===================== */
+.av-content {
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* =====================
+   TÍTULO DE SEÇÃO (Partidas Populares)
+===================== */
+.av-section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  padding: 12px 0 10px;
+}
+
+/* =====================
+   MATCH CARD AO VIVO
+===================== */
+.av-match-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+/* Linha superior: dot + tempo + liga */
+.av-match-card__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.av-match-card__time {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-green);
+}
+
+/* pulsing live dot */
+.av-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  flex-shrink: 0;
+  animation: av-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes av-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.45; transform: scale(0.8); }
+}
+
+/* Times e placar */
+.av-match-card__teams {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.av-match-card__team {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.av-match-card__team-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.av-match-card__flag {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.av-match-card__team-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.av-match-card__score {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  min-width: 20px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* Odds */
+.av-match-card__odds {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.av-odd-btn {
+  flex: 1;
+  padding: 9px 4px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.15s;
+  font-family: var(--font);
+}
+
+.av-odd-btn:hover { border-color: var(--accent-green); }
+
+.av-odd-btn.selected {
+  border-color: var(--accent-green);
+  background: rgba(81, 230, 132, 0.12);
+}
+
+.av-odd-btn span:first-child {
+  font-size: 0.62rem;
+  color: var(--text-secondary);
+}
+
+.av-odd-btn span:last-child {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.av-odd-btn.selected span:last-child {
+  color: var(--accent-green);
+}
+
+/* =====================
+   GRUPO POR COMPETIÇÃO
+   (card estilo esp-pais-item)
+===================== */
+.av-group-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  margin-bottom: 2px;
+}
+
+.av-group-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+  user-select: none;
+}
+
+.av-group-header:hover { background: var(--bg-card-hover); }
+
+.av-group-flag {
+  width: 24px;
+  height: 17px;
+  object-fit: cover;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.av-group-name {
+  flex: 1;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.av-group-count {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.av-group-star {
+  font-size: 1rem;
+  color: var(--accent-green);
+  margin-right: 6px;
+}
+
+.av-group-star--empty {
+  color: var(--text-muted);
+}
+
+.av-group-caret {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  transition: transform 0.25s;
+  flex-shrink: 0;
+}
+
+.av-group-caret.open { transform: rotate(90deg); }
+
+/* Partidas dentro do grupo */
+.av-group-matches {
+  display: none;
+  flex-direction: column;
+  border-top: 1px solid var(--border-color);
+}
+
+.av-group-matches.open { display: flex; }
+
+.av-group-match {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.av-group-match:last-child { border-bottom: none; }
+
+/* =====================
+   ESTADO VAZIO
+===================== */
+.av-empty {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--text-secondary);
+}
+
+.av-empty i {
+  font-size: 3rem;
+  color: var(--accent-green);
+  display: block;
+  margin-bottom: 14px;
+}
+
+.av-empty__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.av-empty__sub {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* =====================
+   BADGE AO VIVO (header do grupo)
+===================== */
+.av-live-badge {
+  font-size: 0.58rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--accent-green);
+  color: #000;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}

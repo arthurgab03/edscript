@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDScript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="scripts/tema.js"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="../styles/apostas.css" />
+  <link rel="stylesheet" href="styles/temas.css" />
+  <link rel="stylesheet" href="styles/style.css" />
+  <link rel="stylesheet" href="styles/tour.css" />
+  <link rel="stylesheet" href="styles/search.css" />
+</head>
+<body>
+
+ <!-- HEADER -->
+<header class="header">
+  <div class="header__left">
+    <img src="img/logo.png" alt="EDScript" class="logo" />
+  </div>
+
+  <!-- HEADER DESLOGADO -->
+  <div class="header__right" id="headerGuest">
+    <button class="btn-gift"><i class="ph ph-gift"></i></button>
+    <button class="btn-register" onclick="window.location.href='pages/registrar.html'">Registrar</button>
+    <button class="btn-enter" onclick="window.location.href='pages/entrar.html'">Entrar</button>
+  </div>
+
+  <!-- HEADER LOGADO -->
+  <div class="header__right header__right--logged hidden" id="headerLogged">
+    <button class="btn-gift"><i class="ph ph-gift"></i></button>
+    <button class="btn-wallet">
+      <i class="ph ph-wallet"></i>
+      <span id="walletBalance">R$ 0,00</span>
+    </button>
+    <button class="btn-avatar" id="btnAvatar" onclick="toggleProfilePanel()">
+      <div class="avatar-circle" id="avatarCircle">
+        <i class="ph ph-user"></i>
+      </div>
+    </button>
+  </div>
+</header>
+
+<!-- OVERLAY + PAINEL DE PERFIL -->
+<div class="profile-overlay" id="profileOverlay" onclick="closeProfilePanel()"></div>
+
+<div class="profile-panel" id="profilePanel">
+  <div class="profile-panel__header">
+    <div class="profile-panel__avatar" id="panelAvatarWrap">
+      <i class="ph ph-user"></i>
+    </div>
+    <div class="profile-panel__info">
+      <span class="profile-panel__name" id="panelName">Usuário</span>
+      <span class="profile-panel__email" id="panelEmail">email@exemplo.com</span>
+    </div>
+    <button class="profile-panel__close" onclick="closeProfilePanel()">
+      <i class="ph ph-x"></i>
+    </button>
+  </div>
+
+  <div class="profile-panel__balance">
+    <span class="balance-label">Saldo disponível</span>
+    <span class="balance-value" id="panelBalance">R$ 0,00</span>
+    <button class="btn-deposit">
+      <i class="ph ph-plus-circle"></i> Depositar
+    </button>
+  </div>
+
+  <nav class="profile-panel__nav">
+    <a href="pages/minha-conta.html" class="profile-nav-item">
+      <i class="ph ph-user-circle"></i>
+      <span>Minha conta</span>
+      <i class="ph ph-caret-right profile-nav-arrow"></i>
+    </a>
+    <a href="#" class="profile-nav-item">
+      <i class="ph ph-ticket"></i>
+      <span>Meus bilhetes</span>
+      <i class="ph ph-caret-right profile-nav-arrow"></i>
+    </a>
+    <a href="#" class="profile-nav-item">
+      <i class="ph ph-clock-clockwise"></i>
+      <span>Histórico</span>
+      <i class="ph ph-caret-right profile-nav-arrow"></i>
+    </a>
+    <a href="pages/configuracoes.html" class="profile-nav-item">
+      <i class="ph ph-gear"></i>
+      <span>Configurações</span>
+      <i class="ph ph-caret-right profile-nav-arrow"></i>
+    </a>
+    <a href="#" class="profile-nav-item profile-nav-item--danger"
+       onclick="handleLogout(event)">
+      <i class="ph ph-sign-out"></i>
+      <span>Sair</span>
+      <i class="ph ph-caret-right profile-nav-arrow"></i>
+    </a>
+  </nav>
+</div>
+
+<!-- SEARCH -->
+
+  <!-- SEARCH -->
+  <div class="search-bar">
+    <i class="ph ph-magnifying-glass"></i>
+    <input type="text" placeholder="Pesquisar" />
+  </div>
+
+  <!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+
+  <!-- HEADER -->
+  <div class="search-overlay__header">
+    <div class="search-overlay__input-wrap">
+      <i class="ph ph-magnifying-glass"></i>
+      <input
+        type="text"
+        id="searchOverlayInput"
+        class="search-overlay__input"
+        placeholder="Pesquisar jogos, partidas..."
+        autocomplete="off"
+      />
+      <i class="ph ph-microphone search-overlay__mic"></i>
+    </div>
+    <button class="search-overlay__close" onclick="Search.close()">Fechar</button>
+  </div>
+
+  <!-- BODY -->
+  <div class="search-overlay__body">
+
+    <!-- HISTÓRICO -->
+    <div class="search-section" id="searchHistorySection" style="display:none;">
+      <h2 class="search-section__title">Você já buscou</h2>
+      <div class="search-tags" id="searchHistoryTags"></div>
+    </div>
+
+    <!-- EM ALTA -->
+    <div class="search-section">
+      <h2 class="search-section__title">Em alta</h2>
+      <div class="search-tags" id="searchTrendingTags"></div>
+    </div>
+
+  </div>
+</div>
+
+  <!-- BANNER CARROSSEL -->
+<section class="carousel banner-carousel">
+  <div class="carousel__track" id="bannerTrack">
+
+    <div class="carousel__item banner-item">
+      <img src="img/carrossel/banner1.png" alt="Banner 1" class="banner-item__img"
+        onerror="this.style.display='none'" />
+      
+    </div>
+
+    <div class="carousel__item banner-item">
+      <img src="img/carrossel/banner2.png" alt="Banner 2" class="banner-item__img"
+        onerror="this.style.display='none'" />
+    </div>
+
+    <div class="carousel__item banner-item">
+      <img src="img/carrossel/banner3.png" alt="Banner 3" class="banner-item__img"
+        onerror="this.style.display='none'" />
+    </div>
+
+  </div>
+  <div class="carousel__dots" id="bannerDots"></div>
+</section>
+
+ <!-- CATEGORIAS RÁPIDAS -->
+<section class="quick-categories">
+  <div class="quick-categories__track">
+
+    <div class="quick-cat-item">
+      <div class="quick-cat-icon">
+        <img src="img/quick/quick1.png" alt="Prêmio diário"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <i class="ph ph-trophy" style="display:none"></i>
+      </div>
+      <span>Prêmio diário</span>
+    </div>
+
+    <div class="quick-cat-item">
+      <div class="quick-cat-icon">
+        <img src="img/quick/quick2.png" alt="Baú"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <i class="ph ph-treasure-chest" style="display:none"></i>
+      </div>
+      <span>Baú</span>
+    </div>
+
+    <div class="quick-cat-item">
+      <div class="quick-cat-icon">
+        <img src="img/quick/quick3.png" alt="Super Odds"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <i class="ph ph-lightning" style="display:none"></i>
+      </div>
+      <span>Super Odds</span>
+    </div>
+
+    <div class="quick-cat-item">
+      <div class="quick-cat-icon">
+        <img src="img/quick/quick4.png" alt="Destaques"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <i class="ph ph-star" style="display:none"></i>
+      </div>
+      <span>Destaques</span>
+    </div>
+
+
+  </div>
+</section>
+
+  <!-- JOGOS ONLINE POPULARES -->
+  <section class="section">
+    <div class="section__header">
+      <h2 class="section__title">Jogos Onlines Populares</h2>
+      <a href="#" class="section__more">Ver mais</a>
+    </div>
+    <div class="carousel games-carousel">
+  <div class="carousel__track" id="gamesTrack">
+
+    <div class="game-card">
+      <div class="game-card__img">
+        <img src="img/tigrinho.png" alt="Fortuna Tiger" class="game-card__bg"
+          onerror="this.style.display='none'" />
+        <span class="game-card__provider">PG SOFT</span>
+        <span class="game-card__name">Fortuna Tiger</span>
+      </div>
+    </div>
+
+    <div class="game-card">
+      <div class="game-card__img">
+        <img src="img/jetx.png" alt="JetX" class="game-card__bg"
+          onerror="this.style.display='none'" />
+        <span class="game-card__provider">SMART SOFTWARE</span>
+        <span class="game-card__name">JetX</span>
+      </div>
+    </div>
+
+    <div class="game-card">
+      <div class="game-card__img">
+        <img src="img/touro.png" alt="Ox" class="game-card__bg"
+          onerror="this.style.display='none'" />
+        <span class="game-card__provider">PG SOFT</span>
+        <span class="game-card__name">Fortune Ox </span>
+      </div>
+    </div>
+
+    <div class="game-card">
+      <div class="game-card__img">
+        <img src="img/dragon.png" alt="Fortune Dragon" class="game-card__bg"
+          onerror="this.style.display='none'" />
+        <span class="game-card__provider">PG SOFT</span>
+        <span class="game-card__name">Fortune Dragon</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+  </section>
+
+  <!-- LIGAS POPULARES -->
+  <section class="section">
+    <h2 class="section__title">Ligas Populares</h2>
+    <div class="leagues-grid" id="leaguesGrid">
+      <button class="league-btn active" data-league="71">
+        <img src="https://media.api-sports.io/flags/br.svg" class="league-flag" alt="Brasil" onerror="this.src=''" />
+        Brasileirão Serie A
+      </button>
+      <button class="league-btn" data-league="72">
+        <img src="https://media.api-sports.io/flags/br.svg" class="league-flag" alt="Brasil" onerror="this.src=''" />
+        Copa do Norte
+      </button>
+      <button class="league-btn" data-league="848">
+        <img src="https://media.api-sports.io/flags/eu.svg" class="league-flag" alt="UEFA" onerror="this.src=''" />
+        UEFA Conference League
+      </button>
+      <button class="league-btn" data-league="120">
+        <img src="https://media.api-sports.io/flags/us.svg" class="league-flag" alt="NBA" onerror="this.src=''" />
+        NBA
+      </button>
+      <button class="league-btn" data-league="94">
+        <img src="https://media.api-sports.io/flags/pt.svg" class="league-flag" alt="Portugal" onerror="this.src=''" />
+        1ª Liga Portugal
+      </button>
+      <button class="league-btn" data-league="140">
+        <img src="https://media.api-sports.io/flags/es.svg" class="league-flag" alt="Espanha" onerror="this.src=''" />
+        La Liga Espanha
+      </button>
+      <button class="league-btn" data-league="73">
+        <img src="https://media.api-sports.io/flags/br.svg" class="league-flag" alt="Brasil" onerror="this.src=''" />
+        Brasileirão Serie B
+      </button>
+      <button class="league-btn" data-league="75">
+        <img src="https://media.api-sports.io/flags/br.svg" class="league-flag" alt="Brasil" onerror="this.src=''" />
+        Copa do Brasil
+      </button>
+    </div>
+  </section>
+
+  <!-- PARTIDAS -->
+  <section class="section">
+    <div class="section__header">
+      <h2 class="section__title">Partidas</h2>
+      <div class="partidas-icons">
+        <button class="partida-icon-btn active"><i class="ph ph-crown"></i></button>
+        <button class="partida-icon-btn"><i class="ph ph-circle"></i></button>
+        <button class="partida-icon-btn"><i class="ph ph-clock-clockwise"></i></button>
+      </div>
+    </div>
+
+    <div class="section__subheader">
+      <span class="ao-vivo-label"><span class="dot-live"></span> Ao Vivo</span>
+      <a href="#" class="section__more">Ver mais</a>
+    </div>
+
+    <div class="sport-tabs">
+      <button class="sport-tab active">
+        <i class="ph ph-soccer-ball"></i>
+        <span>Futebol</span>
+      </button>
+      <button class="sport-tab">
+        <i class="ph ph-game-controller"></i>
+        <span>Esports</span>
+      </button>
+      <button class="sport-tab">
+        <i class="ph ph-basketball"></i>
+        <span>Basquete</span>
+      </button>
+      <button class="sport-tab">
+        <i class="ph ph-volleyball"></i>
+        <span>Volei</span>
+      </button>
+      <button class="sport-tab">
+        <i class="ph ph-tennis-ball"></i>
+        <span>Tênis</span>
+      </button>
+    </div>
+
+    <div class="matches-list" id="matchesList">
+      <div class="loading-matches">
+        <i class="ph ph-spinner"></i> Carregando partidas...
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPER ODDS -->
+  <section class="section">
+    <h2 class="section__title">Super Odds</h2>
+    <div class="sport-tabs">
+      <button class="sport-tab active">
+        <i class="ph ph-soccer-ball"></i>
+        <span>Futebol</span>
+      </button>
+      <button class="sport-tab">
+        <i class="ph ph-basketball"></i>
+        <span>Basquete</span>
+      </button>
+      <button class="sport-tab">
+        <i class="ph ph-volleyball"></i>
+        <span>Volei</span>
+      </button>
+      <button class="sport-tab">
+        <i class="ph ph-tennis-ball"></i>
+        <span>Tênis</span>
+      </button>
+    </div>
+
+    <div class="super-odds-list" id="superOddsList">
+      <div class="super-odd-card">
+        <div class="super-odd-card__header">
+          <i class="ph ph-trend-up super-odd-icon"></i>
+          <span class="super-odd-title">América de Cali x Llaneros</span>
+        </div>
+        <p class="super-odd-desc">Mais de 5.5 Cartões e Mais de 9.5 Escanteios (Era 3.2)</p>
+        <div class="super-odd-btns">
+          <button class="odd-btn odd-btn--ghost">3.70</button>
+          <button class="odd-btn odd-btn--green">3.85</button>
+        </div>
+      </div>
+      <div class="super-odd-card">
+        <div class="super-odd-card__header">
+          <i class="ph ph-trend-up super-odd-icon"></i>
+          <span class="super-odd-title">Flamengo x Palmeiras</span>
+        </div>
+        <p class="super-odd-desc">Mais de 2.5 Gols e Ambas Marcam (Era 2.1)</p>
+        <div class="super-odd-btns">
+          <button class="odd-btn odd-btn--ghost">2.10</button>
+          <button class="odd-btn odd-btn--green">2.45</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASSINOS POPULARES AO VIVO -->
+  <section class="section">
+    <div class="section__header">
+      <h2 class="section__title">Cassinos Populares Ao Vivo</h2>
+      <a href="#" class="section__more">Ver mais</a>
+    </div>
+   <div class="casino-carousel">
+  <div class="casino-carousel__track">
+
+    <div class="casino-card">
+      <div class="casino-card__img">
+        <img src="img/jetx.png" alt="BAC BO" class="casino-card__bg"
+          onerror="this.style.display='none'" />
+        <div class="casino-card__badge">00:00 às 23:00</div>
+        <div class="casino-card__name">BAC BO<br/><small>EVOLUTION</small></div>
+      </div>
+    </div>
+
+    <div class="casino-card">
+      <div class="casino-card__img">
+        <img src="img/tigrinho.png" alt="Super Triunfo" class="casino-card__bg"
+          onerror="this.style.display='none'" />
+        <div class="casino-card__name">SUPER TRIUNFO<br/><small>PRAGMATIC PLAY</small></div>
+      </div>
+    </div>
+
+    <div class="casino-card">
+      <div class="casino-card__img">
+        <img src="img/aviatrix.png" alt="Lightning Roulette" class="casino-card__bg"
+          onerror="this.style.display='none'" />
+        <div class="casino-card__name">LIGHTNING<br/><small>EVOLUTION</small></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+  </section>
+
+  <!-- APOSTAS POPULARES -->
+  <section class="section section--last">
+    <div class="section__header">
+      <h2 class="section__title">Apostas Populares</h2>
+      <a href="#" class="section__more">Ver mais</a>
+    </div>
+    <div class="apostas-list" id="apostasList">
+      <div class="aposta-card">
+        <div class="aposta-card__left">
+          <div class="aposta-teams">
+            <i class="ph ph-soccer-ball aposta-sport-icon"></i>
+            <span>CA Huracan - Barracas Central</span>
+          </div>
+          <p class="aposta-result">Resultado: CA Huracan</p>
+          <span class="aposta-date">23/03 21:15</span>
+        </div>
+        <div class="aposta-card__right">
+          <button class="odd-btn odd-btn--green">1.85</button>
+        </div>
+      </div>
+      <div class="aposta-card">
+        <div class="aposta-card__left">
+          <div class="aposta-teams">
+            <i class="ph ph-soccer-ball aposta-sport-icon"></i>
+            <span>Fluminense x São Paulo</span>
+          </div>
+          <p class="aposta-result">Resultado: Fluminense</p>
+          <span class="aposta-date">23/03 19:00</span>
+        </div>
+        <div class="aposta-card__right">
+          <button class="odd-btn odd-btn--green">2.10</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM NAV FIXED -->
+  <nav class="bottom-nav">
+    <a href="#" class="bottom-nav__item active">
+      <i class="ph ph-house"></i>
+      <span>Início</span>
+    </a>
+    <a href="pages/ao-vivo.html" class="bottom-nav__item">
+      <i class="ph ph-broadcast"></i>
+      <span>Ao Vivo</span>
+    </a>
+    <a href="#" class="bottom-nav__item bottom-nav__item--center">
+      <div class="bottom-nav__center-btn">
+        <i class="ph ph-ticket"></i>
+        <span class="bottom-nav__badge">0</span>
+      </div>
+      <span>Bilhetes</span>
+    </a>
+    <a href="pages/esportes.html" class="bottom-nav__item">
+      <i class="ph ph-trophy"></i>
+      <span>Esportes</span>
+    </a>
+<a href="pages/cassino.html" class="bottom-nav__item">
+    <i class="ph-bold ph-poker-chip"></i> <span>Cassino</span>
+</a>
+  </nav>
+
+  <script src="../scripts/apostas.js"></script>
+<!-- antes de main.js, esportes.js, cassino.js etc. -->
+  <script src="scripts/auth.js"></script>
+  <script src="scripts/tour.js"></script>
+  <script src="scripts/search.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>

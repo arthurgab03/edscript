@@ -1,0 +1,331 @@
+/* =====================
+   temas.css — Tema Claro e Daltonismo
+===================== */
+
+/* =====================
+   TEMA CLARO
+===================== */
+html.theme-light {
+  --bg-primary:        #f0f4ff;
+  --bg-secondary:      #e4ecff;
+  --bg-card:           #ffffff;
+  --bg-card-hover:     #e8f0ff;
+  --accent-blue:       #003994;
+  --accent-green:      #1a9e50;
+  --accent-green-dark: #1a9e50;
+  --accent-green-light:#1a9e50;
+  --text-primary:      #0a1a3a;
+  --text-secondary:    #3a5a8a;
+  --text-muted:        #7a99bb;
+  --border-color:      #c0d0e8;
+  --live-red:          #d32f2f;
+}
+
+html.theme-light body {
+  background-color: var(--bg-primary);
+}
+
+/* Header claro */
+html.theme-light .header {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 1px 8px rgba(0,0,0,0.07);
+}
+
+html.theme-light .bottom-nav {
+  background: #ffffff;
+  border-top: 1px solid var(--border-color);
+}
+
+html.theme-light .bottom-nav__item {
+  color: #7a99bb;
+}
+
+html.theme-light .search-bar {
+  background: #e4ecff;
+}
+
+html.theme-light .search-bar input::placeholder {
+  color: #7a99bb;
+}
+
+html.theme-light .profile-panel {
+  background: #ffffff;
+}
+
+html.theme-light .profile-panel__header {
+  border-bottom-color: var(--border-color);
+}
+
+html.theme-light .profile-panel__name { color: #0a1a3a; }
+
+html.theme-light .profile-nav-item {
+  color: #0a1a3a;
+  border-bottom-color: var(--border-color);
+}
+
+html.theme-light .profile-nav-item:hover {
+  background: #f0f4ff;
+}
+
+html.theme-light .login-card,
+html.theme-light .reg-card {
+  background: #ffffff;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+}
+
+html.theme-light .cfg-item {
+  background: #ffffff;
+  color: #0a1a3a;
+  border-color: var(--border-color);
+}
+
+html.theme-light .cfg-item:hover {
+  background: #e8f0ff;
+}
+
+html.theme-light .cfg-subitem {
+  background: #f4f8ff;
+  color: #0a1a3a;
+}
+
+html.theme-light .cfg-subitem:hover {
+  background: #e4ecff;
+}
+
+html.theme-light .cfg-search {
+  background: #e4ecff;
+}
+
+html.theme-light .cfg-search input::placeholder { color: #7a99bb; }
+
+html.theme-light .mc-profile-card,
+html.theme-light .mc-balance-card {
+  background: #ffffff;
+  border-color: var(--border-color);
+}
+
+html.theme-light .mc-username { color: #0a1a3a; }
+
+html.theme-light .mc-section__title { color: #0a1a3a; }
+
+html.theme-light .mc-aposta-teams span { color: #0a1a3a; }
+
+html.theme-light .match-card {
+  background: #ffffff;
+  border-color: var(--border-color);
+}
+
+html.theme-light .match-team__name { color: #0a1a3a; }
+
+html.theme-light .match-odd-btn {
+  background: #f0f4ff;
+  border-color: var(--border-color);
+}
+
+html.theme-light .match-odd-btn span:last-child { color: #0a1a3a; }
+
+html.theme-light .super-odd-card,
+html.theme-light .aposta-card {
+  background: #ffffff;
+  border-color: var(--border-color);
+}
+
+html.theme-light .tour-popup,
+html.theme-light .tour-tooltip {
+  background: #ffffff;
+}
+
+html.theme-light .search-overlay {
+  background: #f0f4ff;
+}
+
+html.theme-light .search-overlay__header {
+  border-bottom-color: var(--border-color);
+}
+
+html.theme-light .search-overlay__input-wrap {
+  background: #e4ecff;
+}
+
+html.theme-light .search-tag {
+  color: #0a1a3a;
+  border-color: var(--border-color);
+}
+
+/* =====================
+   TEMA DALTONISMO
+   (Deuteranopia / Protanopia)
+   Substitui verdes e vermelhos por
+   azul-ciano e laranja/amarelo
+===================== */
+html.theme-daltonism {
+  --accent-green:       #00bfff;
+  --accent-green-dark:  #0099cc;
+  --accent-green-light: #00bfff;
+  --live-red:           #ff8c00;
+  --text-secondary:     #7ab8d4;
+}
+
+html.theme-daltonism .dot-live,
+html.theme-daltonism .live-dot {
+  background: #ff8c00;
+}
+
+html.theme-daltonism .btn-register {
+  background: #00bfff;
+  color: #001a4d;
+}
+
+html.theme-daltonism .bottom-nav__center-btn {
+  background: #0099cc;
+  box-shadow: 0 0 20px rgba(0,191,255,0.4);
+}
+
+html.theme-daltonism .bottom-nav__center-btn i {
+  color: #fff;
+}
+
+html.theme-daltonism .bottom-nav__badge {
+  background: #ff8c00;
+  color: #fff;
+}
+
+html.theme-daltonism .odd-btn--green {
+  background: rgba(0,191,255,0.15);
+  color: #00bfff;
+  border-color: #00bfff;
+}
+
+html.theme-daltonism .odd-btn--green:hover {
+  background: #00bfff;
+  color: #001a4d;
+}
+
+html.theme-daltonism .match-card__time { color: #00bfff; }
+
+html.theme-daltonism .super-odd-icon { color: #00bfff; }
+
+html.theme-daltonism .aposta-sport-icon { color: #00bfff; }
+
+html.theme-daltonism .league-btn.active {
+  border-color: #00bfff;
+  background: rgba(0,191,255,0.1);
+  color: #00bfff;
+}
+
+html.theme-daltonism .sport-tab.active {
+  border-color: #00bfff;
+  color: #00bfff;
+}
+
+html.theme-daltonism .partida-icon-btn.active {
+  background: #00bfff;
+  color: #001a4d;
+  border-color: #00bfff;
+}
+
+html.theme-daltonism .avatar-circle {
+  border-color: #00bfff;
+}
+
+html.theme-daltonism .mc-avatar {
+  border-color: #00bfff;
+}
+
+html.theme-daltonism .mc-tab.active,
+html.theme-daltonism .mc-game-tab.active,
+html.theme-daltonism .mc-sport-cat.active {
+  color: #00bfff;
+  border-bottom-color: #00bfff;
+}
+
+html.theme-daltonism .mc-odd-btn {
+  background: rgba(0,191,255,0.12);
+  border-color: #00bfff;
+  color: #00bfff;
+}
+
+html.theme-daltonism .mc-balance-value { color: #00bfff; }
+
+html.theme-daltonism .mc-btn-deposit {
+  background: #00bfff;
+  color: #001a4d;
+}
+
+html.theme-daltonism .mc-star { color: #00bfff; }
+
+html.theme-daltonism .btn-deposit {
+  background: #00bfff;
+  color: #001a4d;
+}
+
+html.theme-daltonism .balance-value { color: #00bfff; }
+
+html.theme-daltonism .profile-panel__avatar {
+  border-color: #00bfff;
+}
+
+html.theme-daltonism .login-tab.active {
+  border-bottom-color: #00bfff;
+}
+
+html.theme-daltonism .login-btn-main:not([disabled]) {
+  background: #0077aa;
+}
+
+html.theme-daltonism .reg-btn-email,
+html.theme-daltonism .reg-nav-next:not([disabled]),
+html.theme-daltonism .tour-popup__cta,
+html.theme-daltonism .tour-btn--green {
+  background: #00bfff;
+  color: #001a4d;
+}
+
+html.theme-daltonism .reg-step.done {
+  background: #00bfff;
+  border-color: #00bfff;
+}
+
+html.theme-daltonism .reg-step-line--done {
+  background: #00bfff;
+}
+
+html.theme-daltonism .reg-pass-rules li.valid {
+  color: #00bfff;
+}
+
+html.theme-daltonism .reg-check-label input[type="checkbox"]:checked + .reg-checkmark {
+  background: #0077aa;
+  border-color: #0077aa;
+}
+
+html.theme-daltonism .cfg-tag--off {
+  background: rgba(255,140,0,0.15);
+  color: #ff8c00;
+  border-color: rgba(255,140,0,0.3);
+}
+
+html.theme-daltonism .search-overlay__input-wrap:focus-within,
+html.theme-daltonism .cfg-search:focus-within {
+  border-color: #00bfff;
+}
+
+html.theme-daltonism .search-tag:hover {
+  border-color: #00bfff;
+  color: #00bfff;
+}
+
+html.theme-daltonism .carousel__dot.active {
+  background: #00bfff;
+}
+
+html.theme-daltonism .tour-spotlight {
+  border-color: rgba(0,191,255,0.7);
+  box-shadow: 0 0 12px rgba(0,191,255,0.3);
+}
+
+/* Combinação: claro + daltonismo */
+html.theme-light.theme-daltonism .bottom-nav__center-btn i {
+  color: #001a4d;
+}

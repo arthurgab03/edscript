@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ao Vivo - EDScript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="../scripts/tema.js"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="../styles/apostas.css" />
+  <link rel="stylesheet" href="../styles/temas.css" />
+  <link rel="stylesheet" href="../styles/style.css" />
+  <link rel="stylesheet" href="../styles/search.css" />
+  <link rel="stylesheet" href="../styles/esportes.css" />
+  <link rel="stylesheet" href="../styles/ao-vivo.css" />
+</head>
+<body class="av-body">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header__left">
+      <img src="../img/logo.png" alt="EDScript" class="logo" />
+    </div>
+    <div class="header__right" id="headerGuest">
+      <button class="btn-gift"><i class="ph ph-gift"></i></button>
+      <button class="btn-register" onclick="window.location.href='registrar.html'">Registrar</button>
+      <button class="btn-enter" onclick="window.location.href='entrar.html'">Entrar</button>
+    </div>
+    <div class="header__right header__right--logged hidden" id="headerLogged">
+      <button class="btn-gift"><i class="ph ph-gift"></i></button>
+      <button class="btn-wallet">
+        <i class="ph ph-wallet"></i>
+        <span id="walletBalance">R$ 0,00</span>
+      </button>
+      <button class="btn-avatar" id="btnAvatar" onclick="toggleProfilePanel()">
+        <div class="avatar-circle" id="avatarCircle">
+          <i class="ph ph-user"></i>
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <!-- OVERLAY + PAINEL DE PERFIL -->
+  <div class="profile-overlay" id="profileOverlay" onclick="closeProfilePanel()"></div>
+  <div class="profile-panel" id="profilePanel">
+    <div class="profile-panel__header">
+      <div class="profile-panel__avatar" id="panelAvatarWrap">
+        <i class="ph ph-user"></i>
+      </div>
+      <div class="profile-panel__info">
+        <span class="profile-panel__name" id="panelName">Usuário</span>
+        <span class="profile-panel__email" id="panelEmail"></span>
+      </div>
+      <button class="profile-panel__close" onclick="closeProfilePanel()">
+        <i class="ph ph-x"></i>
+      </button>
+    </div>
+    <div class="profile-panel__balance">
+      <span class="balance-label">Saldo disponível</span>
+      <span class="balance-value" id="panelBalance">R$ 0,00</span>
+      <button class="btn-deposit">
+        <i class="ph ph-plus-circle"></i> Depositar
+      </button>
+    </div>
+    <nav class="profile-panel__nav">
+      <a href="minha-conta.html" class="profile-nav-item">
+        <i class="ph ph-user-circle"></i><span>Minha conta</span>
+        <i class="ph ph-caret-right profile-nav-arrow"></i>
+      </a>
+      <a href="#" class="profile-nav-item">
+        <i class="ph ph-ticket"></i><span>Meus bilhetes</span>
+        <i class="ph ph-caret-right profile-nav-arrow"></i>
+      </a>
+      <a href="#" class="profile-nav-item">
+        <i class="ph ph-clock-clockwise"></i><span>Histórico</span>
+        <i class="ph ph-caret-right profile-nav-arrow"></i>
+      </a>
+      <a href="configuracoes.html" class="profile-nav-item">
+        <i class="ph ph-gear"></i><span>Configurações</span>
+        <i class="ph ph-caret-right profile-nav-arrow"></i>
+      </a>
+      <a href="#" class="profile-nav-item profile-nav-item--danger" onclick="handleLogout(event)">
+        <i class="ph ph-sign-out"></i><span>Sair</span>
+        <i class="ph ph-caret-right profile-nav-arrow"></i>
+      </a>
+    </nav>
+  </div>
+
+  <!-- SEARCH BAR -->
+  <div class="search-bar" id="searchBarTrigger">
+    <i class="ph ph-magnifying-glass"></i>
+    <input type="text" placeholder="Pesquisar" readonly />
+  </div>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-overlay__header">
+      <div class="search-overlay__input-wrap">
+        <i class="ph ph-magnifying-glass"></i>
+        <input type="text" id="searchOverlayInput" class="search-overlay__input"
+          placeholder="Pesquisar jogos, partidas..." autocomplete="off" />
+        <i class="ph ph-microphone search-overlay__mic"></i>
+      </div>
+      <button class="search-overlay__close" onclick="Search.close()">Fechar</button>
+    </div>
+    <div class="search-overlay__body">
+      <div class="search-section" id="searchHistorySection" style="display:none;">
+        <h2 class="search-section__title">Você já buscou</h2>
+        <div class="search-tags" id="searchHistoryTags"></div>
+      </div>
+      <div class="search-section">
+        <h2 class="search-section__title">Em alta</h2>
+        <div class="search-tags" id="searchTrendingTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPORT TABS -->
+  <div class="esp-sport-tabs-wrap">
+    <div class="esp-sport-tabs">
+      <button class="esp-sport-tab active" data-sport="futebol">
+        <i class="ph ph-soccer-ball"></i><span>Futebol</span>
+      </button>
+      <button class="esp-sport-tab" data-sport="esports">
+        <i class="ph ph-game-controller"></i><span>Esports</span>
+      </button>
+      <button class="esp-sport-tab" data-sport="basquete">
+        <i class="ph ph-basketball"></i><span>Basquete</span>
+      </button>
+      <button class="esp-sport-tab" data-sport="volei">
+        <i class="ph ph-volleyball"></i><span>Volei</span>
+      </button>
+      <button class="esp-sport-tab" data-sport="tenis">
+        <i class="ph ph-tennis-ball"></i><span>Tênis</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTROLES: TODOS / VÍDEO + ORDENAR -->
+  <div class="av-controls">
+    <div class="av-controls__left">
+      <button class="av-view-btn active" data-view="todos" onclick="setView('todos', this)">Todos</button>
+      <button class="av-view-btn" data-view="video" onclick="setView('video', this)">
+        <i class="ph ph-video-camera"></i> Vídeo
+      </button>
+    </div>
+    <div class="av-controls__right">
+      <!-- ORDENAR -->
+      <div class="av-sort-wrap">
+        <button class="av-sort-btn" onclick="toggleSortDropdown()">
+          <i class="ph ph-arrows-down-up"></i>
+        </button>
+        <div class="av-sort-dropdown" id="avSortDropdown">
+          <button class="av-sort-item active" data-sort="competicao" onclick="setSort('competicao', this)">
+            <i class="ph ph-check av-sort-check"></i> Por competição
+          </button>
+          <button class="av-sort-item" data-sort="hora-inicio" onclick="setSort('hora-inicio', this)">
+            Por hora de início
+          </button>
+          <button class="av-sort-item" data-sort="hora-termino" onclick="setSort('hora-termino', this)">
+            Por hora de término
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <div class="av-content" id="avContent">
+    <!-- Gerado por ao-vivo.js -->
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <a href="../index.html" class="bottom-nav__item">
+      <i class="ph ph-house"></i><span>Início</span>
+    </a>
+    <a href="ao-vivo.html" class="bottom-nav__item active">
+      <i class="ph ph-broadcast"></i><span>Ao Vivo</span>
+    </a>
+    <a href="#" class="bottom-nav__item bottom-nav__item--center">
+      <div class="bottom-nav__center-btn">
+        <i class="ph ph-ticket"></i>
+        <span class="bottom-nav__badge">0</span>
+      </div>
+      <span>Bilhetes</span>
+    </a>
+    <a href="esportes.html" class="bottom-nav__item">
+      <i class="ph ph-trophy"></i><span>Esportes</span>
+    </a>
+    <a href="cassino.html" class="bottom-nav__item">
+      <i class="ph ph-poker-chip"></i><span>Cassinos</span>
+    </a>
+  </nav>
+<script src="../scripts/apostas.js"></script>
+<!-- antes de main.js, esportes.js, cassino.js etc. -->
+  <script src="../scripts/auth.js"></script>
+  <script src="../scripts/search.js"></script>
+  <script src="../scripts/ao-vivo.js"></script>
+</body>
+</html>

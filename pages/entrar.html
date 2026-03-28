@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrar - EDScript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="../scripts/tema.js"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="../styles/apostas.css" />
+  <link rel="stylesheet" href="../styles/temas.css" />
+  <link rel="stylesheet" href="../styles/style.css" />
+  <link rel="stylesheet" href="../styles/entrar.css" />
+</head>
+<body class="login-body">
+
+  <!-- FUNDO AZUL ESCURO -->
+  <div class="login-bg">
+
+    <!-- HEADER SIMPLES -->
+    <div class="login-header">
+      <img src="../img/logo.png" alt="EDScript" class="logo" />
+      <button class="login-close" onclick="window.location.href='../index.html'">
+  <i class="ph ph-x"></i>
+</button>
+    </div>
+
+    <!-- CARD BRANCO -->
+    <div class="login-card">
+      <h1 class="login-title">Bem vindo(a) de volta!</h1>
+      <p class="login-subtitle">Escolha seu método preferido de fazer login.</p>
+
+      <!-- TABS -->
+      <div class="login-tabs">
+        <button class="login-tab active" data-tab="email">E-mail</button>
+        <button class="login-tab" data-tab="cpf">CPF</button>
+      </div>
+
+      <!-- FORM EMAIL -->
+      <div class="login-form" id="formEmail">
+        <div class="login-input-wrap">
+          <i class="ph ph-envelope-simple login-input-icon"></i>
+          <input type="email" placeholder="ex: email@gmail.com" class="login-input" />
+        </div>
+
+        <label class="login-label">Senha</label>
+        <div class="login-input-wrap">
+          <input type="password" placeholder="Entre com sua senha" class="login-input password-field" id="passwordInput" />
+          <button class="login-eye" onclick="togglePassword()">
+            <i class="ph ph-eye" id="eyeIcon"></i>
+          </button>
+        </div>
+
+        <div class="login-forgot">
+          <a href="#">Esqueceu a senha?</a>
+        </div>
+
+        <button class="login-btn-main" disabled>Entrar</button>
+      </div>
+
+      <!-- FORM CPF -->
+      <div class="login-form hidden" id="formCpf">
+        <div class="login-input-wrap">
+          <i class="ph ph-identification-card login-input-icon"></i>
+          <input type="text" placeholder="ex: 000.000.000-00" class="login-input" />
+        </div>
+
+        <label class="login-label">Senha</label>
+        <div class="login-input-wrap">
+          <input type="password" placeholder="Entre com sua senha" class="login-input password-field" />
+          <button class="login-eye" onclick="togglePassword()">
+            <i class="ph ph-eye"></i>
+          </button>
+        </div>
+
+        <div class="login-forgot">
+          <a href="#">Esqueceu a senha?</a>
+        </div>
+
+        <button class="login-btn-main" disabled>Entrar</button>
+      </div>
+
+      <!-- DIVISOR -->
+      <div class="login-divider">
+        <span></span>
+      </div>
+
+      <!-- SOCIAL -->
+      <button class="login-social login-social--facebook">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#1877F2">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+        Entrar com Facebook
+      </button>
+
+      <button class="login-social login-social--google">
+        <svg width="20" height="20" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        Entrar com Google
+      </button>
+
+      <div class="login-register">
+        <a href="registrar.html">Não possui uma conta?</a>
+      </div>
+    </div>
+
+    <!-- RODAPÉ CLASSIFICAÇÃO -->
+    <div class="login-footer">
+      <div class="login-rating">
+        <span class="rating-badge">18</span>
+        <span>Classificação indicativa: 18 anos</span>
+      </div>
+    </div>
+
+  </div>
+<script src="../scripts/apostas.js"></script>
+<!-- antes de main.js, esportes.js, cassino.js etc. -->
+  <script src="../scripts/auth.js"></script>
+  <script src="../scripts/entrar.js"></script>
+</body>
+</html> 

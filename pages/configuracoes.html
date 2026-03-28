@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configurações - EDScript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="../scripts/tema.js"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="../styles/apostas.css" />
+  <link rel="stylesheet" href="../styles/temas.css" />
+  <link rel="stylesheet" href="../styles/style.css" />
+  <link rel="stylesheet" href="../styles/configuracoes.css" />
+</head>
+<body class="cfg-body">
+
+  <div class="cfg-bg">
+
+    <!-- HEADER -->
+    <div class="cfg-header">
+      <button class="cfg-close" onclick="window.history.back()">
+        <i class="ph ph-x-square"></i>
+      </button>
+      <h1 class="cfg-header__title">Configurações da conta</h1>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="cfg-search">
+      <i class="ph ph-magnifying-glass"></i>
+      <input type="text" id="cfgSearchInput" placeholder="Pesquisar" />
+    </div>
+
+    <!-- MENU PRINCIPAL -->
+    <nav class="cfg-nav" id="cfgNav">
+
+      <!-- GERAIS -->
+      <div class="cfg-group" data-group="gerais">
+        <button class="cfg-item cfg-item--expandable" id="btnGerais" onclick="toggleGroup('gerais')">
+          <i class="ph ph-squares-four cfg-item__icon"></i>
+          <span class="cfg-item__label">Gerais</span>
+          <i class="ph ph-caret-right cfg-item__arrow" id="arrowGerais"></i>
+        </button>
+        <div class="cfg-subgroup" id="subGerais">
+          <button class="cfg-subitem">
+            <i class="ph ph-bell cfg-subitem__icon"></i>
+            <span>Notificações</span>
+            <i class="ph ph-caret-right cfg-subitem__arrow"></i>
+          </button>
+          <button class="cfg-subitem">
+            <i class="ph ph-translate cfg-subitem__icon"></i>
+            <span>Idioma</span>
+            <div class="cfg-subitem__right">
+              <span class="cfg-subitem__value">Português</span>
+              <i class="ph ph-caret-right cfg-subitem__arrow"></i>
+            </div>
+          </button>
+          <button class="cfg-subitem">
+            <i class="ph ph-currency-dollar cfg-subitem__icon"></i>
+            <span>Moeda</span>
+            <div class="cfg-subitem__right">
+              <span class="cfg-subitem__value">BRL</span>
+              <i class="ph ph-caret-right cfg-subitem__arrow"></i>
+            </div>
+          </button>
+          <button class="cfg-subitem" onclick="abrirSeletorTema()">
+  <i class="ph ph-paint-brush cfg-subitem__icon"></i>
+  <span>Tema</span>
+  <div class="cfg-subitem__right">
+    <span class="cfg-subitem__value" id="cfgTemaLabel">Escuro</span>
+    <i class="ph ph-caret-right cfg-subitem__arrow"></i>
+  </div>
+</button>
+
+<!-- MODAL SELETOR DE TEMA -->
+<div class="tema-overlay" id="temaOverlay" onclick="fecharSeletorTema()"></div>
+<div class="tema-modal" id="temaModal">
+  <h3 class="tema-modal__title">Escolher tema</h3>
+  <div class="tema-options">
+    <button class="tema-option" data-tema="dark"        onclick="selecionarTema('dark')">
+      <div class="tema-preview tema-preview--dark"></div>
+      <span>Escuro</span>
+      <i class="ph ph-check tema-check" id="checkDark"></i>
+    </button>
+    <button class="tema-option" data-tema="light"       onclick="selecionarTema('light')">
+      <div class="tema-preview tema-preview--light"></div>
+      <span>Claro</span>
+      <i class="ph ph-check tema-check" id="checkLight"></i>
+    </button>
+    <button class="tema-option" data-tema="daltonism"   onclick="selecionarTema('daltonism')">
+      <div class="tema-preview tema-preview--daltonism"></div>
+      <span>Daltonismo</span>
+      <i class="ph ph-check tema-check" id="checkDaltonism"></i>
+    </button>
+    <button class="tema-option" data-tema="lightdalton" onclick="selecionarTema('lightdalton')">
+      <div class="tema-preview tema-preview--lightdalton"></div>
+      <span>Claro + Daltonismo</span>
+      <i class="ph ph-check tema-check" id="checkLightdalton"></i>
+    </button>
+  </div>
+</div>
+        </div>
+      </div>
+
+      <!-- DETALHES DA CONTA -->
+      <div class="cfg-group" data-group="detalhes">
+        <button class="cfg-item cfg-item--expandable" id="btnDetalhes" onclick="toggleGroup('detalhes')">
+          <i class="ph ph-user cfg-item__icon"></i>
+          <span class="cfg-item__label">Detalhes da conta</span>
+          <i class="ph ph-caret-right cfg-item__arrow" id="arrowDetalhes"></i>
+        </button>
+        <div class="cfg-subgroup" id="subDetalhes">
+          <button class="cfg-subitem">
+            <i class="ph ph-identification-card cfg-subitem__icon"></i>
+            <span>Dados pessoais</span>
+            <i class="ph ph-caret-right cfg-subitem__arrow"></i>
+          </button>
+          <button class="cfg-subitem">
+            <i class="ph ph-envelope-simple cfg-subitem__icon"></i>
+            <span>E-mail</span>
+            <div class="cfg-subitem__right">
+              <span class="cfg-subitem__value" id="cfgEmail">—</span>
+              <i class="ph ph-caret-right cfg-subitem__arrow"></i>
+            </div>
+          </button>
+          <button class="cfg-subitem">
+            <i class="ph ph-phone cfg-subitem__icon"></i>
+            <span>Telefone</span>
+            <i class="ph ph-caret-right cfg-subitem__arrow"></i>
+          </button>
+          <button class="cfg-subitem">
+            <i class="ph ph-map-pin cfg-subitem__icon"></i>
+            <span>Endereço</span>
+            <i class="ph ph-caret-right cfg-subitem__arrow"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- SEGURANÇA -->
+      <div class="cfg-group" data-group="seguranca">
+        <button class="cfg-item cfg-item--expandable" id="btnSeguranca" onclick="toggleGroup('seguranca')">
+          <i class="ph ph-lock cfg-item__icon"></i>
+          <span class="cfg-item__label">Segurança</span>
+          <i class="ph ph-caret-right cfg-item__arrow" id="arrowSeguranca"></i>
+        </button>
+        <div class="cfg-subgroup" id="subSeguranca">
+          <button class="cfg-subitem">
+            <i class="ph ph-key cfg-subitem__icon"></i>
+            <span>Alterar senha</span>
+            <i class="ph ph-caret-right cfg-subitem__arrow"></i>
+          </button>
+          <button class="cfg-subitem">
+            <i class="ph ph-shield-check cfg-subitem__icon"></i>
+            <span>Verificação em dois fatores</span>
+            <div class="cfg-subitem__right">
+              <span class="cfg-tag cfg-tag--off">Desativado</span>
+              <i class="ph ph-caret-right cfg-subitem__arrow"></i>
+            </div>
+          </button>
+          <button class="cfg-subitem">
+            <i class="ph ph-devices cfg-subitem__icon"></i>
+            <span>Dispositivos conectados</span>
+            <i class="ph ph-caret-right cfg-subitem__arrow"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- SAIR -->
+      <button class="cfg-item cfg-item--danger" onclick="handleLogout()">
+        <i class="ph ph-sign-out cfg-item__icon"></i>
+        <span class="cfg-item__label">Sair</span>
+      </button>
+
+    </nav>
+  </div>
+<script src="../scripts/apostas.js"></script>
+<!-- antes de main.js, esportes.js, cassino.js etc. -->
+  <script src="../scripts/auth.js"></script>
+  <script src="../scripts/configuracoes.js"></script>
+</body>
+</html>

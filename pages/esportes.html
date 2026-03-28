@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esportes - EDScript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="../scripts/tema.js"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="../styles/apostas.css" />
+  <link rel="stylesheet" href="../styles/temas.css" />
+  <link rel="stylesheet" href="../styles/style.css" />
+  <link rel="stylesheet" href="../styles/search.css" />
+  <link rel="stylesheet" href="../styles/esportes.css" />
+</head>
+<body class="esp-body">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header__left">
+      <img src="../img/logo.png" alt="EDScript" class="logo" />
+    </div>
+    <div class="header__right" id="headerGuest">
+      <button class="btn-gift"><i class="ph ph-gift"></i></button>
+      <button class="btn-register" onclick="window.location.href='registrar.html'">Registrar</button>
+      <button class="btn-enter" onclick="window.location.href='entrar.html'">Entrar</button>
+    </div>
+    <div class="header__right header__right--logged hidden" id="headerLogged">
+      <button class="btn-gift"><i class="ph ph-gift"></i></button>
+      <button class="btn-wallet">
+        <i class="ph ph-wallet"></i>
+        <span id="walletBalance">R$ 0,00</span>
+      </button>
+       <button class="btn-avatar" id="btnAvatar" onclick="toggleProfilePanel()">
+      <div class="avatar-circle" id="avatarCircle">
+        <i class="ph ph-user"></i>
+      </div>
+    </button>
+    </div>
+  </header>
+<!-- OVERLAY + PAINEL DE PERFIL -->
+<div class="profile-overlay" id="profileOverlay" onclick="closeProfilePanel()"></div>
+
+<div class="profile-panel" id="profilePanel">
+  <div class="profile-panel__header">
+    <div class="profile-panel__avatar" id="panelAvatarWrap">
+      <i class="ph ph-user"></i>
+    </div>
+    <div class="profile-panel__info">
+      <span class="profile-panel__name" id="panelName">Usuário</span>
+      <span class="profile-panel__email" id="panelEmail"></span>
+    </div>
+    <button class="profile-panel__close" onclick="closeProfilePanel()">
+      <i class="ph ph-x"></i>
+    </button>
+  </div>
+
+  <div class="profile-panel__balance">
+    <span class="balance-label">Saldo disponível</span>
+    <span class="balance-value" id="panelBalance">R$ 0,00</span>
+    <button class="btn-deposit">
+      <i class="ph ph-plus-circle"></i> Depositar
+    </button>
+  </div>
+
+  <nav class="profile-panel__nav">
+    <a href="minha-conta.html" class="profile-nav-item">
+      <i class="ph ph-user-circle"></i>
+      <span>Minha conta</span>
+      <i class="ph ph-caret-right profile-nav-arrow"></i>
+    </a>
+    <a href="#" class="profile-nav-item">
+      <i class="ph ph-ticket"></i>
+      <span>Meus bilhetes</span>
+      <i class="ph ph-caret-right profile-nav-arrow"></i>
+    </a>
+    <a href="#" class="profile-nav-item">
+      <i class="ph ph-clock-clockwise"></i>
+      <span>Histórico</span>
+      <i class="ph ph-caret-right profile-nav-arrow"></i>
+    </a>
+    <a href="configuracoes.html" class="profile-nav-item">
+      <i class="ph ph-gear"></i>
+      <span>Configurações</span>
+      <i class="ph ph-caret-right profile-nav-arrow"></i>
+    </a>
+    <a href="#" class="profile-nav-item profile-nav-item--danger"
+       onclick="handleLogout(event)">
+      <i class="ph ph-sign-out"></i>
+      <span>Sair</span>
+      <i class="ph ph-caret-right profile-nav-arrow"></i>
+    </a>
+  </nav>
+</div>
+  <!-- SEARCH BAR -->
+  <div class="search-bar" id="searchBarTrigger">
+    <i class="ph ph-magnifying-glass"></i>
+    <input type="text" placeholder="Pesquisar" readonly />
+  </div>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-overlay__header">
+      <div class="search-overlay__input-wrap">
+        <i class="ph ph-magnifying-glass"></i>
+        <input type="text" id="searchOverlayInput" class="search-overlay__input"
+          placeholder="Pesquisar esportes, ligas..." autocomplete="off" />
+        <i class="ph ph-microphone search-overlay__mic"></i>
+      </div>
+      <button class="search-overlay__close" onclick="Search.close()">Fechar</button>
+    </div>
+    <div class="search-overlay__body">
+      <div class="search-section" id="searchHistorySection" style="display:none;">
+        <h2 class="search-section__title">Você já buscou</h2>
+        <div class="search-tags" id="searchHistoryTags"></div>
+      </div>
+      <div class="search-section">
+        <h2 class="search-section__title">Em alta</h2>
+        <div class="search-tags" id="searchTrendingTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPORT TABS -->
+  <section class="esp-sport-tabs-wrap">
+    <div class="esp-sport-tabs" id="espSportTabs">
+      <button class="esp-sport-tab active" data-sport="futebol">
+        <i class="ph ph-soccer-ball"></i>
+        <span>Futebol</span>
+      </button>
+      <button class="esp-sport-tab" data-sport="esports">
+        <i class="ph ph-game-controller"></i>
+        <span>Esports</span>
+      </button>
+      <button class="esp-sport-tab" data-sport="basquete">
+        <i class="ph ph-basketball"></i>
+        <span>Basquete</span>
+      </button>
+      <button class="esp-sport-tab" data-sport="volei">
+        <i class="ph ph-volleyball"></i>
+        <span>Volei</span>
+      </button>
+      <button class="esp-sport-tab" data-sport="tenis">
+        <i class="ph ph-tennis-ball"></i>
+        <span>Tênis</span>
+      </button>
+      <button class="esp-sport-tab" data-sport="americano">
+        <i class="ph ph-football"></i>
+        <span>Futebol Am.</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- APOSTAS POPULARES -->
+  <section class="section">
+    <div class="section__header">
+      <h2 class="section__title">Apostas Populares</h2>
+    </div>
+    <div class="apostas-list" id="apostasPopulares">
+      <div class="aposta-card">
+        <div class="aposta-card__left">
+          <div class="aposta-teams">
+            <img src="https://media.api-sports.io/flags/br.svg" class="esp-flag-sm" alt="BR" onerror="this.style.display='none'" />
+            <span>CA Huracan - Barracas Central</span>
+          </div>
+          <p class="aposta-result"><i class="ph ph-soccer-ball"></i> Resultado: CA Huracan</p>
+          <span class="aposta-date">23/03 21:15</span>
+        </div>
+        <button class="odd-btn odd-btn--green">1.85</button>
+      </div>
+      <div class="aposta-card">
+        <div class="aposta-card__left">
+          <div class="aposta-teams">
+            <img src="https://media.api-sports.io/flags/br.svg" class="esp-flag-sm" alt="BR" onerror="this.style.display='none'" />
+            <span>SDB - Outro Time</span>
+          </div>
+          <p class="aposta-result"><i class="ph ph-soccer-ball"></i> Resultado: SDB</p>
+          <span class="aposta-date">23/03 22:00</span>
+        </div>
+        <button class="odd-btn odd-btn--green">2.10</button>
+      </div>
+      <div class="aposta-card">
+        <div class="aposta-card__left">
+          <div class="aposta-teams">
+            <img src="https://media.api-sports.io/flags/ar.svg" class="esp-flag-sm" alt="AR" onerror="this.style.display='none'" />
+            <span>Boca Juniors - River Plate</span>
+          </div>
+          <p class="aposta-result"><i class="ph ph-soccer-ball"></i> Resultado: Empate</p>
+          <span class="aposta-date">24/03 19:00</span>
+        </div>
+        <button class="odd-btn odd-btn--green">3.20</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTIDAS AO VIVO -->
+  <section class="section">
+    <div class="section__header">
+      <h2 class="section__title">Partidas</h2>
+      <div class="partidas-icons">
+        <button class="partida-icon-btn active"><i class="ph ph-crown"></i></button>
+        <button class="partida-icon-btn"><i class="ph ph-circle"></i></button>
+        <button class="partida-icon-btn"><i class="ph ph-clock-clockwise"></i></button>
+      </div>
+    </div>
+    <div class="section__subheader">
+      <span class="ao-vivo-label"><span class="dot-live"></span> Ao Vivo</span>
+      <a href="#" class="section__more">Ver mais</a>
+    </div>
+    <div class="matches-list" id="matchesList">
+      <div class="loading-matches">
+        <i class="ph ph-spinner"></i> Carregando partidas...
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGAS POPULARES -->
+  <section class="section">
+    <h2 class="section__title">Ligas Populares</h2>
+    <div class="leagues-grid">
+      <button class="league-btn active">
+        <img src="https://media.api-sports.io/flags/br.svg" class="league-flag" alt="BR" onerror="this.src=''" />
+        Brasileirão Serie A
+      </button>
+      <button class="league-btn">
+        <img src="https://media.api-sports.io/flags/br.svg" class="league-flag" alt="BR" onerror="this.src=''" />
+        Copa do Norte
+      </button>
+      <button class="league-btn">
+        <img src="https://media.api-sports.io/flags/eu.svg" class="league-flag" alt="UEFA" onerror="this.src=''" />
+        UEFA Conference League
+      </button>
+      <button class="league-btn">
+        <img src="https://media.api-sports.io/flags/us.svg" class="league-flag" alt="NBA" onerror="this.src=''" />
+        NBA
+      </button>
+      <button class="league-btn">
+        <img src="https://media.api-sports.io/flags/pt.svg" class="league-flag" alt="PT" onerror="this.src=''" />
+        1ª Liga Portugal
+      </button>
+      <button class="league-btn">
+        <img src="https://media.api-sports.io/flags/es.svg" class="league-flag" alt="ES" onerror="this.src=''" />
+        La Liga Espanha
+      </button>
+    </div>
+  </section>
+
+  <!-- JOGOS DO DIA -->
+  <section class="section">
+    <div class="esp-jogos-header">
+      <h2 class="section__title" style="margin-bottom:0">Jogos do dia</h2>
+      <button class="esp-filter-btn" id="btnFiltro" onclick="abrirFiltros()">
+        <i class="ph ph-funnel"></i>
+        <span class="esp-filter-badge hidden" id="filterBadge">0</span>
+      </button>
+    </div>
+
+    <div class="esp-paises-list" id="paisesListEl">
+      <!-- gerado por JS -->
+    </div>
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <a href="../index.html" class="bottom-nav__item">
+      <i class="ph ph-house"></i><span>Início</span>
+    </a>
+    <a href="ao-vivo.html" class="bottom-nav__item">
+      <i class="ph ph-broadcast"></i><span>Ao Vivo</span>
+    </a>
+    <a href="#" class="bottom-nav__item bottom-nav__item--center">
+      <div class="bottom-nav__center-btn">
+        <i class="ph ph-ticket"></i>
+        <span class="bottom-nav__badge">0</span>
+      </div>
+      <span>Bilhetes</span>
+    </a>
+    <a href="esportes.html" class="bottom-nav__item active">
+      <i class="ph ph-trophy"></i><span>Esportes</span>
+    </a>
+    <a href="cassino.html" class="bottom-nav__item">
+      <i class="ph ph-poker-chip"></i><span>Cassinos</span>
+    </a>
+  </nav>
+
+  <!-- OVERLAY FILTROS -->
+  <div class="esp-overlay" id="espOverlay" onclick="fecharFiltros()"></div>
+
+  <!-- BOTTOM SHEET FILTROS -->
+  <div class="esp-filter-sheet" id="espFilterSheet">
+    <div class="esp-sheet__handle"></div>
+    <h3 class="esp-sheet__title">Filtros</h3>
+
+    <!-- Tipo -->
+    <div class="esp-filter-group">
+      <button class="esp-filter-head" onclick="toggleFiltroGrupo('Tipo')">
+        <span>Tipo</span>
+        <i class="ph ph-caret-down esp-filter-caret" id="caretTipo"></i>
+      </button>
+      <div class="esp-filter-body" id="fbTipo">
+        <div class="esp-filter-tags">
+          <button class="esp-ftag" data-group="tipo" data-val="aovivo">Ao Vivo</button>
+          <button class="esp-ftag" data-group="tipo" data-val="pre">Pré-jogo</button>
+          <button class="esp-ftag" data-group="tipo" data-val="futuros">Futuros</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tema -->
+    <div class="esp-filter-group">
+      <button class="esp-filter-head" onclick="toggleFiltroGrupo('Tema')">
+        <span>Tema</span>
+        <i class="ph ph-caret-down esp-filter-caret" id="caretTema"></i>
+      </button>
+      <div class="esp-filter-body" id="fbTema">
+        <div class="esp-filter-tags">
+          <button class="esp-ftag" data-group="tema" data-val="nac">Nacional</button>
+          <button class="esp-ftag" data-group="tema" data-val="int">Internacional</button>
+          <button class="esp-ftag" data-group="tema" data-val="copa">Copas</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aposta mínima -->
+    <div class="esp-filter-group">
+      <button class="esp-filter-head" onclick="toggleFiltroGrupo('Aposta')">
+        <span>Aposta Mínima</span>
+        <i class="ph ph-caret-down esp-filter-caret" id="caretAposta"></i>
+      </button>
+      <div class="esp-filter-body" id="fbAposta">
+        <div class="esp-filter-tags">
+          <button class="esp-ftag" data-group="aposta" data-val="0.50">R$ 0,50</button>
+          <button class="esp-ftag" data-group="aposta" data-val="1.00">R$ 1,00</button>
+          <button class="esp-ftag" data-group="aposta" data-val="5.00">R$ 5,00</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Volatilidade -->
+    <div class="esp-filter-group">
+      <button class="esp-filter-head" onclick="toggleFiltroGrupo('Volatilidade')">
+        <span>Volatilidade</span>
+        <div class="esp-filter-head__right">
+          <span class="esp-filter-count hidden" id="countVolatilidade">0</span>
+          <i class="ph ph-caret-down esp-filter-caret" id="caretVolatilidade"></i>
+        </div>
+      </button>
+      <div class="esp-filter-body" id="fbVolatilidade">
+        <div class="esp-filter-tags">
+          <button class="esp-ftag" data-group="volatilidade" data-val="baixa">Baixa</button>
+          <button class="esp-ftag" data-group="volatilidade" data-val="media">Média</button>
+          <button class="esp-ftag active" data-group="volatilidade" data-val="alta">Alta</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Provedor -->
+    <div class="esp-filter-group">
+      <button class="esp-filter-head" onclick="toggleFiltroGrupo('Provedor')">
+        <span>Provedor</span>
+        <i class="ph ph-caret-up esp-filter-caret open" id="caretProvedor"></i>
+      </button>
+      <div class="esp-filter-body open" id="fbProvedor">
+        <div class="esp-filter-tags">
+          <button class="esp-ftag active" data-group="provedor" data-val="smart">SMART SOFTWARE</button>
+          <button class="esp-ftag" data-group="provedor" data-val="spride">SPRIDE</button>
+          <button class="esp-ftag active" data-group="provedor" data-val="pragmatic">PRAGMATIC PLAY</button>
+          <button class="esp-ftag active" data-group="provedor" data-val="pgsoft">PG SOFT</button>
+          <button class="esp-ftag active" data-group="provedor" data-val="ezugi">EZUGI</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Retorno -->
+    <div class="esp-filter-group">
+      <button class="esp-filter-head" onclick="toggleFiltroGrupo('Retorno')">
+        <span>Retorno</span>
+        <i class="ph ph-caret-down esp-filter-caret" id="caretRetorno"></i>
+      </button>
+      <div class="esp-filter-body" id="fbRetorno">
+        <div class="esp-filter-tags">
+          <button class="esp-ftag" data-group="retorno" data-val="alto">Alto RTP (+97%)</button>
+          <button class="esp-ftag" data-group="retorno" data-val="medio">Médio (94-97%)</button>
+          <button class="esp-ftag" data-group="retorno" data-val="baixo">Baixo (-94%)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AÇÕES -->
+    <div class="esp-filter-actions">
+      <button class="esp-filter-clear" onclick="limparFiltros()">Limpar</button>
+      <button class="esp-filter-confirm" onclick="confirmarFiltros()">Confirmar</button>
+    </div>
+  </div>
+
+  <script src="../scripts/apostas.js"></script>
+<!-- antes de main.js, esportes.js, cassino.js etc. -->
+  <script src="../scripts/auth.js"></script>
+  <script src="../scripts/search.js"></script>
+  <script src="../scripts/esportes.js"></script>
+</body>
+</html>
