@@ -10,13 +10,13 @@
 
 ## Tecnologias utilizadas: 
 
-- • HTML
-- • CSS
-- • Javascript
+-  HTML
+-  CSS
+-  Javascript
 
 ## Links úteis:
 
-- [Clique aqui para visualizar o projeto](https://arthurgab03.github.io/betinhaeds/index.html)
+- [Clique aqui para visualizar o projeto](https://arthurgab03.github.io/edscript/index.html)
 
 
 
