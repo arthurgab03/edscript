@@ -281,6 +281,10 @@ document.addEventListener('click', e => {
 // =====================
 // AUTH STATE — index.html
 // =====================
+function _fmtBRL(v) {
+  return 'R$ ' + parseFloat(v || 0).toFixed(2).replace('.', ',');
+}
+
 (function initAuthState() {
   const headerGuest  = document.getElementById('headerGuest');
   const headerLogged = document.getElementById('headerLogged');
@@ -292,10 +296,28 @@ document.addEventListener('click', e => {
     headerLogged.classList.remove('hidden');
 
     const displayName = user.username || user.name || 'Usuário';
+    const balance = _fmtBRL(localStorage.getItem('eds_balance'));
+
     document.getElementById('panelName').textContent     = displayName;
     document.getElementById('panelEmail').textContent    = user.email;
-    document.getElementById('walletBalance').textContent = 'R$ 0,00';
-    document.getElementById('panelBalance').textContent  = 'R$ 0,00';
+    document.getElementById('walletBalance').textContent = balance;
+    document.getElementById('panelBalance').textContent  = balance;
+
+    // Carteira → Minha Conta
+    const btnWallet = document.querySelector('.btn-wallet');
+    if (btnWallet) {
+      btnWallet.addEventListener('click', () => {
+        window.location.href = 'pages/minha-conta.html';
+      });
+    }
+
+    // Saldo na sidebar → Minha Conta
+    const btnDeposit = document.querySelector('.btn-deposit');
+    if (btnDeposit) {
+      btnDeposit.addEventListener('click', () => {
+        window.location.href = 'pages/minha-conta.html?action=depositar';
+      });
+    }
 
     const avatarCircle    = document.getElementById('avatarCircle');
     const panelAvatarWrap = document.getElementById('panelAvatarWrap');
@@ -335,6 +357,29 @@ function handleLogout(e) {
 
 
 // =====================
+// SIDEBAR: "Meus bilhetes" abre modal, "Histórico" vai para minha-conta
+// =====================
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.profile-nav-item').forEach(item => {
+    const span = item.querySelector('span');
+    if (!span) return;
+    const txt = span.textContent.trim();
+
+    if (txt === 'Meus bilhetes') {
+      item.addEventListener('click', e => {
+        e.preventDefault();
+        closeProfilePanel();
+        if (typeof Apostas !== 'undefined') Apostas.openSlipModal();
+      });
+    }
+
+    if (txt === 'Histórico') {
+      item.setAttribute('href', 'pages/minha-conta.html');
+    }
+  });
+});
+
+// =====================
 // TOUR — dispara após login
 // =====================
 (function initTour() {
@@ -343,4 +388,3 @@ function handleLogout(e) {
     setTimeout(() => Tour.start(), 600);
   }
 })();
-

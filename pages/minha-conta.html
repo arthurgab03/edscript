@@ -27,8 +27,8 @@
       <div class="mc-header__actions">
         <button class="mc-icon-btn"><i class="ph ph-question"></i></button>
         <button class="mc-icon-btn" onclick="window.location.href='configuracoes.html'">
-  <i class="ph ph-gear"></i>
-</button>
+          <i class="ph ph-gear"></i>
+        </button>
       </div>
     </div>
 
@@ -93,44 +93,14 @@
         <button class="mc-tab" data-tab="cashout">Cashout</button>
       </div>
 
+      <!-- Bilhetes: preenchido pelo JS com dados reais -->
       <div class="mc-tab-content" id="tabBilhetes">
-        <div class="mc-aposta-card">
-          <div class="mc-aposta-left">
-            <div class="mc-aposta-teams">
-              <img src="https://media.api-sports.io/flags/br.svg" class="mc-flag" alt="BR" onerror="this.style.display='none'" />
-              <span>CA Huracan - Barracas Central</span>
-            </div>
-            <p class="mc-aposta-result"><i class="ph ph-soccer-ball"></i> Resultado: CA Huracan</p>
-            <span class="mc-aposta-date">23/03 21:15</span>
-          </div>
-          <button class="mc-odd-btn">1.85</button>
-        </div>
-        <div class="mc-aposta-card">
-          <div class="mc-aposta-left">
-            <div class="mc-aposta-teams">
-              <img src="https://media.api-sports.io/flags/br.svg" class="mc-flag" alt="BR" onerror="this.style.display='none'" />
-              <span>CA Huracan - Barracas Central</span>
-            </div>
-            <p class="mc-aposta-result"><i class="ph ph-soccer-ball"></i> Resultado: CA Huracan</p>
-            <span class="mc-aposta-date">23/03 21:15</span>
-          </div>
-          <button class="mc-odd-btn">1.85</button>
-        </div>
-        <div class="mc-aposta-card">
-          <div class="mc-aposta-left">
-            <div class="mc-aposta-teams">
-              <img src="https://media.api-sports.io/flags/br.svg" class="mc-flag" alt="BR" onerror="this.style.display='none'" />
-              <span>CA Huracan - Barracas Central</span>
-            </div>
-            <p class="mc-aposta-result"><i class="ph ph-soccer-ball"></i> Resultado: CA Huracan</p>
-            <span class="mc-aposta-date">23/03 21:15</span>
-          </div>
-          <button class="mc-odd-btn">1.85</button>
-        </div>
+        <p class="mc-empty">Carregando bilhetes...</p>
       </div>
 
+      <!-- Histórico: preenchido pelo JS com dados reais -->
       <div class="mc-tab-content hidden" id="tabHistorico">
-        <p class="mc-empty">Nenhum histórico ainda.</p>
+        <p class="mc-empty">Carregando histórico...</p>
       </div>
 
       <div class="mc-tab-content hidden" id="tabCashout">
@@ -166,38 +136,15 @@
         </button>
       </div>
 
-      <div class="mc-leagues">
-        <div class="mc-league-item">
-          <img src="https://media.api-sports.io/flags/br.svg" class="mc-league-flag" alt="BR" onerror="this.style.display='none'" />
-          <span>Copa do Nordeste</span>
-          <div class="mc-league-actions">
-            <i class="ph ph-star mc-star"></i>
-            <i class="ph ph-caret-right mc-caret"></i>
-          </div>
-        </div>
-        <div class="mc-league-item">
-          <img src="https://media.api-sports.io/flags/ar.svg" class="mc-league-flag" alt="AR" onerror="this.style.display='none'" />
-          <span>Primeira Divisão</span>
-          <div class="mc-league-actions">
-            <i class="ph ph-star mc-star"></i>
-            <i class="ph ph-caret-right mc-caret"></i>
-          </div>
-        </div>
-        <div class="mc-league-item">
-          <img src="https://media.api-sports.io/flags/it.svg" class="mc-league-flag" alt="IT" onerror="this.style.display='none'" />
-          <span>Série A Itália</span>
-          <div class="mc-league-actions">
-            <i class="ph ph-star mc-star"></i>
-            <i class="ph ph-caret-right mc-caret"></i>
-          </div>
-        </div>
+      <!-- Ligas favoritas: preenchidas pelo JS com dados reais -->
+      <div class="mc-leagues" id="mcLeagues">
+        <p class="mc-empty" style="padding:16px 0">Nenhuma liga favorita ainda.</p>
       </div>
     </div>
 
   </div>
 
   <script src="../scripts/apostas.js"></script>
-<!-- antes de main.js, esportes.js, cassino.js etc. -->
   <script src="../scripts/auth.js"></script>
   <script src="../scripts/minha-conta.js"></script>
 </body>

@@ -1,14 +1,11 @@
 /* =====================
    apostas.css
-   Estado "selected" para odds + Modal de login requerido
+   Estado "selected" + Modal de login + Modal de bilhete
 ===================== */
 
 /* =====================
-   ODD BUTTONS — estado padrão SEM verde
-   (sobrescreve o odd-btn--green que ficava sempre verde)
+   ODD BUTTONS — neutros por padrão
 ===================== */
-
-/* Botões de odd nas partidas (match-odd-btn) — neutros por padrão */
 .match-odd-btn {
   background: var(--bg-primary) !important;
   border-color: var(--border-color) !important;
@@ -23,7 +20,6 @@
   border-color: var(--accent-green) !important;
 }
 
-/* Botões odd-btn--green na index (apostas populares, super odds) — neutros por padrão */
 .odd-btn--green {
   background: var(--bg-primary);
   color: var(--text-primary);
@@ -36,13 +32,12 @@
   background: rgba(81, 230, 132, 0.08);
 }
 
-/* odd-btn--ghost mantém comportamento */
 .odd-btn--ghost:hover {
   border-color: var(--accent-green);
 }
 
 /* =====================
-   ESTADO SELECIONADO — aparece APENAS ao clicar (logado)
+   ESTADO SELECIONADO
 ===================== */
 .match-odd-btn.selected,
 .odd-btn.selected,
@@ -72,9 +67,7 @@
   justify-content: center;
 }
 
-.lrm-overlay.active {
-  display: flex;
-}
+.lrm-overlay.active { display: flex; }
 
 .lrm-box {
   background: var(--bg-card);
@@ -126,10 +119,7 @@
   margin-bottom: 4px;
 }
 
-.lrm-icon i {
-  font-size: 1.8rem;
-  color: var(--accent-green);
-}
+.lrm-icon i { font-size: 1.8rem; color: var(--accent-green); }
 
 .lrm-title {
   font-size: 1.1rem;
@@ -177,3 +167,371 @@
 }
 
 .lrm-btn-secondary:hover { border-color: var(--accent-green); }
+
+/* =====================
+   MODAL DE BILHETE (SLIP)
+===================== */
+.slip-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.60);
+  z-index: 800;
+  backdrop-filter: blur(3px);
+}
+
+.slip-overlay.active { display: block; }
+
+.slip-modal {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border-radius: 24px 24px 0 0;
+  z-index: 850;
+  transform: translateY(100%);
+  transition: transform 0.34s cubic-bezier(0.4, 0, 0.2, 1);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.slip-modal.active { transform: translateY(0); }
+
+/* Handle */
+.slip-modal__handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-color);
+  margin: 12px auto 0;
+  flex-shrink: 0;
+}
+
+/* Header */
+.slip-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.slip-modal__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slip-modal__icon {
+  font-size: 1.2rem;
+  color: var(--accent-green);
+}
+
+.slip-modal__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.slip-modal__count {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  color: #000;
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font);
+}
+
+.slip-modal__close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.slip-modal__close:hover { background: var(--bg-card-hover); }
+
+/* Lista de seleções */
+.slip-list {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 4px 0;
+}
+
+.slip-list::-webkit-scrollbar { display: none; }
+
+/* Item individual */
+.slip-item {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-color);
+  animation: slip-fade-in 0.22s ease;
+}
+
+@keyframes slip-fade-in {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.slip-item__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.slip-item__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.slip-item__league {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.slip-item__label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.slip-item__teams {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.slip-item__teams:empty { display: none; }
+
+.slip-item__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.slip-item__type {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  background: rgba(81, 230, 132, 0.12);
+  border: 1px solid var(--accent-green);
+  color: var(--accent-green);
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slip-item__odd {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--accent-green);
+  min-width: 36px;
+  text-align: right;
+}
+
+.slip-item__remove {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.slip-item__remove:hover {
+  border-color: #ef5350;
+  color: #ef5350;
+}
+
+/* Estado vazio */
+.slip-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  gap: 10px;
+  text-align: center;
+}
+
+.slip-empty__icon {
+  font-size: 3rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.slip-empty__text {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.slip-empty__sub {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Footer */
+.slip-footer {
+  padding: 16px 20px 32px;
+  border-top: 1px solid var(--border-color);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Resumo odd total / retorno */
+.slip-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slip-summary__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.slip-summary__val {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.slip-summary__val--green { color: var(--accent-green); }
+
+/* Input de valor */
+.slip-stake-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slip-stake-label {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.slip-stake-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-primary);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  transition: border-color 0.2s;
+}
+
+.slip-stake-input-wrap:focus-within {
+  border-color: var(--accent-green);
+}
+
+.slip-stake-prefix {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.slip-stake-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font);
+}
+
+.slip-stake-input::-webkit-inner-spin-button,
+.slip-stake-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+/* Valores rápidos */
+.slip-quick-values {
+  display: flex;
+  gap: 8px;
+}
+
+.slip-qv-btn {
+  flex: 1;
+  padding: 9px 4px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-color);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.slip-qv-btn:hover {
+  border-color: var(--accent-green);
+  background: rgba(81, 230, 132, 0.08);
+  color: var(--accent-green);
+}
+
+/* Botão confirmar */
+.slip-btn-confirm {
+  width: 100%;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-green);
+  color: var(--accent-blue);
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  transition: opacity 0.2s;
+}
+
+.slip-btn-confirm:hover { opacity: 0.88; }
